@@ -94,7 +94,7 @@ Platform exports a dataset only as NDJSON that links its images; there is no YOL
 
 ## Resource links
 
-Resource links use `https://platform.ultralytics.com`: projects `/{owner}/{project}`, datasets `/{owner}/datasets/{dataset}`, models and training `/{owner}/{project}/{model}`, deployments `/{owner}/deploy/{deployment}` with the returned `deployment` slug, and Settings tabs `/settings?tab={tab}` such as `/settings?tab=api-keys`, never `/settings/{tab}`. After status is `ready`, report the exact `serviceUrl` returned by `deployments retrieve` for inference; never construct a service URL.
+Resource links use `https://platform.ultralytics.com`: projects `/{owner}/{project}`, datasets `/{owner}/datasets/{dataset}`, models and training `/{owner}/{project}/{model}`, deployments `/{owner}/deploy/{deployment}` with the returned `deployment` slug, and Settings tabs `/settings?tab={tab}` such as `https://platform.ultralytics.com/settings?tab=api-keys`, never `/settings/{tab}`. After status is `ready`, report the exact `serviceUrl` returned by `deployments retrieve` for inference; never construct a service URL.
 
 ## Operation gotchas
 
