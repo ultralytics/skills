@@ -1,7 +1,7 @@
 ---
 name: yolo-datasets
 description: >
-  Use when uploading, annotating, building, converting, analyzing, or debugging datasets in Ultralytics Platform or local YOLO — Platform dataset management and Smart Annotation, data.yaml, YOLO label .txt formats, COCO/DOTA/mask conversion, auto-labeling, splits, validation, and errors like "no labels found" or mAP near 0. Covers detect, segment, semantic, depth, classify, pose, and OBB data.
+  Use when uploading, annotating, building, converting, analyzing, or debugging datasets in Ultralytics Platform or local YOLO — Platform dataset management, Smart and Batch Annotation with Ultralytics VLM1, data.yaml, YOLO label .txt formats, COCO/DOTA/mask conversion, auto-labeling, splits, validation, and errors like "no labels found" or mAP near 0. Covers detect, segment, semantic, depth, classify, pose, and OBB data.
 ---
 
 # Ultralytics YOLO datasets
@@ -12,10 +12,11 @@ The #1 cause of silent training failure is a malformed dataset — validate befo
 
 1. Open [Platform](https://platform.ultralytics.com), create a dataset under **Annotate**, and choose its task.
 2. Upload images, videos, ZIP/TAR archives, or NDJSON. Existing YOLO labels and COCO JSON can be imported, Roboflow and hosted Label Studio projects import directly from **Settings > Integrations**, and cloud-storage integrations can keep supported data in place.
-3. Open an image in the fullscreen editor. Use manual tools for detect, segment, semantic, classify, pose, or OBB. Switch to **Smart** mode to label with SAM (detect, segment, semantic, OBB) or a compatible official/custom YOLO model (those tasks plus pose).
-4. Review the **Classes**, **Charts**, and **Errors** tabs, fix the split, and create a numbered dataset version before important runs.
+3. Open an image in the fullscreen editor. Use manual tools for detect, segment, semantic, classify, pose, or OBB. Switch to **Smart** mode to label with SAM (detect, segment, semantic, OBB) or a compatible official/custom YOLO model (those tasks plus pose). On a detect dataset with 1–200 classes, **Smart** opens with Ultralytics VLM1 2B: click **Predict** (`P`) to label the image from its class names alone, with no training or prompt writing.
+4. To label a whole detect dataset, open **Batch Annotation**, keep Ultralytics VLM1 2B (highest throughput) or pick Ultralytics VLM1 4B (highest accuracy), check the sample previews, and click **Start**. Both are free for a limited time. Existing labels are never changed. Name classes as you would describe them (`forklift`, `safety helmet`, not `cls_3`), and rename coded classes first.
+5. Review the **Classes**, **Charts**, and **Errors** tabs, fix the split, and create a numbered dataset version before important runs.
 
-Platform datasets cover all seven YOLO tasks. Depth targets are imported rather than drawn in the editor. See [Platform Data](https://docs.ultralytics.com/platform/data) and the [Annotation Editor](https://docs.ultralytics.com/platform/data/annotation).
+Platform datasets cover all seven YOLO tasks. Depth targets are imported rather than drawn in the editor. See [Platform Data](https://docs.ultralytics.com/platform/data), the [Annotation Editor](https://docs.ultralytics.com/platform/data/annotation), and [Ultralytics VLM1](https://docs.ultralytics.com/platform/data/annotation#ultralytics-vlm1); `platform-cli` runs the same models from code.
 
 To train on the same dataset from local code, sign in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys) and pass the dataset's `ul://` URI as `data`:
 
