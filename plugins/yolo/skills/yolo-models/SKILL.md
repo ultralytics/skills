@@ -57,7 +57,7 @@ Notes on the newer tasks:
 
 All classes share the same `Model` API (`train/val/predict/track/export/...`) — everything in the other yolo-\* skills applies to them, with the exceptions noted above.
 
-Open-vocabulary decision: need arbitrary classes at inference with no training → YOLO-World (detect) or YOLOE (detect+segment, also visual prompts). Need pixel-precise masks from clicks/boxes → SAM family. Need a trained model for a fixed class list → plain YOLO26 fine-tune (faster and more accurate on that closed set).
+Open-vocabulary decision: need arbitrary classes at inference with no training → YOLO-World (detect) or YOLOE (detect+segment, also visual prompts). Need pixel-precise masks from clicks/boxes → SAM family. Need a trained model for a fixed class list → plain YOLO26 fine-tune (faster and more accurate on that closed set). Need boxes to label a detect dataset from its class names (1–200) → Ultralytics VLM1 on Platform (`vlm-2b` default, `vlm-4b` most accurate, both free for a limited time; see `yolo-datasets`), then train YOLO26 on the result.
 
 ## Architecture YAMLs (custom models)
 

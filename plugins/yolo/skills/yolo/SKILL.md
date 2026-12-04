@@ -55,7 +55,7 @@ yolo export model=best.pt format=onnx                        # exported model lo
 
 1. Open [Platform](https://platform.ultralytics.com) and choose the data region during onboarding.
 2. Clone a public dataset from **Explore**, or create one under **Annotate** and upload images, videos, an archive, or NDJSON.
-3. Label in the fullscreen editor; use SAM or a compatible YOLO model in **Smart** mode where available.
+3. Label in the fullscreen editor; use SAM or a compatible YOLO model in **Smart** mode where available. On detect datasets with 1–200 classes, Ultralytics VLM1 labels one image (**Smart**) or the whole dataset (**Batch Annotation**) from the class names alone.
 4. Create a project, click **New Model**, select the dataset, pretrained model, GPU, and epochs, then monitor the run.
 5. Use the completed model's **Predict**, **Export**, or **Deploy** tab.
 
