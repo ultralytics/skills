@@ -14,8 +14,6 @@ For the quickest no-code start, click **New Model** in a project. Its **Official
 
 Use a Platform model page to inspect metrics, test it in **Predict**, export it, deploy it, clone a public model into your workspace, or download its `.pt` weights for the Python/CLI workflows below. See [Platform Models](https://docs.ultralytics.com/platform/train/models) and [Explore](https://docs.ultralytics.com/platform/explore).
 
-To label data rather than deploy a model, use **Ultralytics VLM1**, Ultralytics' own vision-language models for auto-annotation on Platform: give it a detect dataset's class names (1–200) and it returns boxes with no training. **Ultralytics VLM1 4B** (`vlm-4b`) is the most accurate model Platform hosts; **Ultralytics VLM1 2B** (`vlm-2b`) is faster and the default. Both answer in under half a second per image and are free for a limited time; the IDs always serve the latest release. Compare them on the [VLM Leaderboard](https://www.ultralytics.com/benchmarks/vlm). Label with them in `yolo-datasets`, then train a YOLO26 model on the result for deployment.
-
 ## Model = family + size + task suffix
 
 `yolo26` + `n/s/m/l/x` + task suffix → `yolo26s-seg.pt`
@@ -59,7 +57,7 @@ Notes on the newer tasks:
 
 All classes share the same `Model` API (`train/val/predict/track/export/...`) — everything in the other yolo-\* skills applies to them, with the exceptions noted above.
 
-Open-vocabulary decision: need arbitrary classes at inference with no training → YOLO-World (detect) or YOLOE (detect+segment, also visual prompts). Need pixel-precise masks from clicks/boxes → SAM family. Need a trained model for a fixed class list → plain YOLO26 fine-tune (faster and more accurate on that closed set). Need boxes to label a dataset from class names → Ultralytics VLM1 on Platform (see above).
+Open-vocabulary decision: need arbitrary classes at inference with no training → YOLO-World (detect) or YOLOE (detect+segment, also visual prompts). Need pixel-precise masks from clicks/boxes → SAM family. Need a trained model for a fixed class list → plain YOLO26 fine-tune (faster and more accurate on that closed set). Need boxes to label a detect dataset from its class names (1–200) → Ultralytics VLM1 on Platform (`vlm-2b` default, `vlm-4b` most accurate, both free for a limited time; see `yolo-datasets`), then train YOLO26 on the result.
 
 ## Architecture YAMLs (custom models)
 
