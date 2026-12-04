@@ -1,12 +1,14 @@
 ---
 name: platform-cli
 description: >
-  Use when operating Ultralytics Platform from a terminal or script with the ul cloud CLI (ul cloud RESOURCE OPERATION key=value, PyPI package ultralytics-platform) — listing, creating, updating, cloning, or moving projects, datasets, and models; inspecting dataset images, statistics, metadata, duplicates, and similar images; starting and monitoring cloud training runs; per-image model validation analysis; downloading weights; exports, deployments, uploads, trash and restore, storage integrations, and account usage, storage, and billing; and building Agents (YOLO, LLM, gate, and alert workflows). For the Platform web UI or local yolo commands, see yolo; for choosing what to train and how to improve it, see yolo-training and yolo-tuning.
+  Use when operating Ultralytics Platform from a terminal, script, or app code with the ul cloud CLI (ul cloud RESOURCE OPERATION key=value), the Python SDK (ultralytics_platform Platform client), or the Platform REST API (PyPI package ultralytics-platform) — listing, creating, updating, cloning, or moving projects, datasets, and models; inspecting dataset images, statistics, metadata, duplicates, and similar images; starting and monitoring cloud training runs; per-image model validation analysis; downloading weights; exports, deployments, uploads, trash and restore, storage integrations, and account usage, storage, and billing; and building Agents (YOLO, LLM, gate, and alert workflows). For the Platform web UI or local yolo commands, see yolo; for choosing what to train and how to improve it, see yolo-training and yolo-tuning.
 ---
 
 # Platform CLI (`ul cloud`)
 
 `ul` needs Python 3.11+ and comes with `pip install ultralytics` or `pip install ultralytics-platform`. `ul cloud <resource> <operation>` calls the Platform API through the generated SDK; `ul login`, `ul train`, `ul predict`, the `ul cloud` train, predict, export, and download shortcuts (see `yolo`), and the other local commands delegate to the `ultralytics` package. This skill covers Platform operations, not model selection or hyperparameter tuning.
+
+For app code, the same operations form a typed Python client: `from ultralytics_platform import Platform`, then `with Platform() as client:` (it uses the key saved by `ul login`) and `client.<resource>.<operation>(...)` with the operation's dashes as underscores, path fields positional (including `owner`, which the CLI fills in) and the rest as keywords, such as `client.datasets.create_batch("OWNER", "DATASET", body={"modelId": "vlm-2b"})` for `ul cloud datasets create-batch` or `client.inference.predict(model="vlm-4b", file=f, classes=["person", "bus"])`. `AsyncPlatform` has the same tree. Each operation's REST path, request schema, and cURL example are in the [REST API reference](https://docs.ultralytics.com/platform/api).
 
 ```bash
 pip install ultralytics        # or `pip install ultralytics-platform`
