@@ -12,6 +12,8 @@ Open a completed model's **Export** tab, select a format, configure its argument
 
 Use Platform when you do not want to install each exporter toolchain locally. Use the Python/CLI path below for custom calibration, repeatable automation, local hardware builds, or immediate parity validation. See [Platform model export](https://docs.ultralytics.com/platform/train/models#export-model).
 
+For the Ultralytics YOLO app, use a mobile-compatible export with batch 1 and static input shapes: CoreML or Core AI on iPhone, LiteRT (FP32 or W8A32) on Android. Scan the completed export's QR code from inside the app, or run `ul cloud exports mobile owner=OWNER project=PROJECT model=MODEL export_id=ID` and open the returned `importUrl` on a phone with the app installed. Anyone with the code or link can download the export for 24 hours. See [Open on iPhone or Android](https://docs.ultralytics.com/platform/train/models#open-on-iphone-or-android).
+
 ## Quickstart
 
 ```python
