@@ -20,11 +20,11 @@ Cloud jobs require at least one train image, one val/test image, and one labeled
 Sign in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys) first, then:
 
 ```bash
-yolo train model=yolo26n.pt data=ul://username/datasets/dataset-slug \
-  epochs=100 project=username/project-slug name=experiment-1
+yolo train model=yolo26n.pt data=ul://dataset-owner/datasets/dataset-slug \
+  epochs=100 project=your-username/project-slug name=experiment-1
 ```
 
-With `ultralytics>=8.4.120` on Python 3.11+, the `ul://` URI downloads the Platform dataset, and while signed in, any `project=` value — even a local folder — streams metrics and uploads weights to Platform. Omit `project` to keep a run local; a list `data=` sets it internally, so unset the key for those runs.
+With `ultralytics>=8.4.120` on Python 3.11+, local training can read another workspace’s public Platform-hosted dataset directly from its `ul://` URI. While signed in, any `project=` value — even a local folder — streams metrics and uploads weights to Platform. Omit `project` to keep a run local; a list `data=` sets it internally, so unset the key for those runs.
 
 ## Quickstart (detection)
 
