@@ -18,7 +18,7 @@ The #1 cause of silent training failure is a malformed dataset — validate befo
 
 Platform datasets cover all seven YOLO tasks. Depth targets are imported rather than drawn in the editor. See [Platform Data](https://docs.ultralytics.com/platform/data), the [Annotation Editor](https://docs.ultralytics.com/platform/data/annotation), and [Ultralytics VLM1](https://docs.ultralytics.com/platform/data/annotation#ultralytics-vlm1); `platform-cli` runs the same models from code.
 
-Describe what the dataset is for, its real-world settings, its sources, and its labeling boundaries (for example, whether partially visible objects count). Omit image, split, class, and annotation counts from the prose. Platform displays those statistics and updates them as the dataset changes.
+In the dataset description, explain its purpose, real-world settings, sources, and labeling boundaries (for example, whether partially visible objects count). Omit image, split, class, and annotation counts from the prose. Platform displays those statistics and updates them as the dataset changes.
 
 To train on the same dataset from local code, sign in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys) and pass the dataset's `ul://` URI as `data`:
 
