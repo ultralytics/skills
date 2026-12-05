@@ -10,7 +10,9 @@ description: >
 
 Open a completed model's **Export** tab, select a format, configure its arguments, and click **Start Export**. Platform runs CPU exports directly and asks for a target GPU where the format requires one (notably TensorRT); download the artifact when the job completes. For TensorRT, select the deployment device's GPU family or Jetson target; if its TensorRT/CUDA versions differ from the device's, export locally on that device instead.
 
-For a completed Core AI export, choose **Open on iPhone** or run `ul cloud exports mobile owner=OWNER project=PROJECT model=MODEL export_id=ID`. Open the returned `importUrl` on the phone. Anyone with the link can download the export for 24 hours. Use the Python/CLI path below for custom calibration, repeatable automation, local hardware builds, or immediate parity validation. See [Platform model export](https://docs.ultralytics.com/platform/train/models#export-model).
+Use Platform when you do not want to install each exporter toolchain locally. Use the Python/CLI path below for custom calibration, repeatable automation, local hardware builds, or immediate parity validation. See [Platform model export](https://docs.ultralytics.com/platform/train/models#export-model).
+
+For the Ultralytics YOLO app, use a mobile-compatible export with batch 1 and static input shapes: CoreML or Core AI on iPhone, LiteRT on Android. Scan the completed export's QR code from inside the app, or run `ul cloud exports mobile owner=OWNER project=PROJECT model=MODEL export_id=ID` and open the returned `importUrl` on a phone with the app installed. Anyone with the code or link can download the export for 24 hours. See [Open on iPhone or Android](https://docs.ultralytics.com/platform/train/models#open-on-iphone-or-android).
 
 ## Quickstart
 
