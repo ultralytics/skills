@@ -137,7 +137,7 @@ Operation help already says what each command does. These are the side effects a
 
 ### Classes, splits, task
 
-- `class_names` replaces names by index; keep the order for a rename. Merging or deleting classes remaps or removes labels and shifts IDs.
+- `class_names` replaces names by index; keep the order for a rename. Merging or deleting classes remaps or removes labels and shifts IDs. `datasets delete-classes dataset=D class_ids='[0,1]'` permanently deletes those classes and their annotations on every image (`datasets create-export` first keeps a snapshot); to clear all labels but keep the class list, pass every class ID, then restore the names with `datasets update class_names=`.
 - `datasets redistribute-splits` reshuffles the whole dataset. `images update-bulk` moves selected IDs, and conflict policy `replace` may remove target images.
 - `datasets adopt-images` (in the app: Copy or Cut images, then Paste them into the other dataset) adds image references as unlabeled train images, skipping existing images; only `release=false` (copy), `release=true` (move), or `class_mapping` carries labels, metadata, and splits from a dataset you can edit.
 - Changing `task` converts no annotations. Switching to or from depth needs an empty dataset. A segment dataset trains detect, OBB, semantic, or segment models as is; do not convert its polygons or change its task for that.
