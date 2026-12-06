@@ -41,6 +41,13 @@ For alternative installation methods, including [Conda](https://anaconda.org/con
 
 [![Conda Version](https://img.shields.io/conda/vn/conda-forge/ultralytics?logo=condaforge)](https://anaconda.org/conda-forge/ultralytics) [![Docker Image Version](https://img.shields.io/docker/v/ultralytics/ultralytics?sort=semver&logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics) [![Ultralytics Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/ultralytics?logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics)
 
+### ChatGPT and Claude
+
+No terminal needed: add the plugin from the built-in plugin directory on web, desktop, or mobile.
+
+- **ChatGPT**: open [Ultralytics YOLO](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62) in the plugin directory, or search for it under **Plugins**.
+- **Claude**: coming soon. Until the listing is live, use the Claude Code commands below.
+
 ### Claude Code
 
 ```bash
