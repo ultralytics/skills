@@ -41,9 +41,12 @@ pip install ultralytics
 
 [![Conda Version](https://img.shields.io/conda/vn/conda-forge/ultralytics?logo=condaforge)](https://anaconda.org/conda-forge/ultralytics) [![Docker Image Version](https://img.shields.io/docker/v/ultralytics/ultralytics?sort=semver&logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics) [![Ultralytics Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/ultralytics?logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics)
 
-### ChatGPT
+### ChatGPT 与 Claude
 
-无需终端：在网页版、桌面版或移动版中，打开插件目录中的 [Ultralytics YOLO](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)，或在 **Plugins** 中搜索。
+无需终端：在网页版、桌面版或移动版中，直接从内置的插件目录添加本插件。
+
+- **ChatGPT**：打开插件目录中的 [Ultralytics YOLO](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)，或在 **Plugins** 中搜索。
+- **Claude**：即将上线。上线之前，请使用下方的 Claude Code 命令。
 
 ### Claude Code
 
