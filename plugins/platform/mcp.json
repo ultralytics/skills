@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "ultralytics": {
+      "url": "https://platform.ultralytics.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "authorizationUrl": "https://account.ultralytics.com/api/auth/oauth2/authorize",
+            "tokenUrl": "https://account.ultralytics.com/api/auth/oauth2/token"
+          }
+        }
+      }
+    }
+  }
+}

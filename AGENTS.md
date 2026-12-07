@@ -39,6 +39,7 @@ The validator (the inline Python step of the `Lint` job in `.github/workflows/ci
 
 - Skills → `plugins/yolo/skills/<name>/` (`SKILL.md`, `agents/openai.yaml`, companion catalogs).
 - Plugin packaging → `plugins/yolo/` is the plugin (its `.claude-plugin/` and `.codex-plugin/` manifests must agree on `name`, `version`, `description`, and `skills`); the Claude and Codex marketplaces in `.claude-plugin/` and `.agents/plugins/` at the root point to it.
+- Platform connector → `plugins/platform/` is a second, OpenAI-only plugin: `mcp.json` points at the Platform MCP server (`https://platform.ultralytics.com/mcp`, documented at https://docs.ultralytics.com/platform/mcp), with one skill and the review test cases in `.codex-plugin/plugin.json`. It is zipped by hand (`.codex-plugin mcp.json skills assets`) and uploaded at https://platform.openai.com/plugins; CI neither lints nor releases it. OpenAI cannot add an MCP server to an already uploaded skills-only plugin, which is why it is separate from `plugins/yolo/`.
 - Releasing → bump `version` in both `plugin.json` files; on merge, `.github/workflows/publish.yml` tags `vX.Y.Z`, creates the GitHub release, and attaches the Codex upload ZIP, built from `plugins/yolo/` without its Claude manifest.
 - Adding or renaming a skill → also update the skill tables in `README.md` and `README.zh-CN.md`, the routing table in `plugins/yolo/skills/yolo/SKILL.md`, and the Skill dropdowns in `.github/ISSUE_TEMPLATE/`.
 
