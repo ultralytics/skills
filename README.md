@@ -104,6 +104,19 @@ Restart Codex after edits. To pull new versions of the GitHub source, run `codex
 
 Copy (or symlink) the folders under `plugins/yolo/skills/` into your agent's skills directory, or follow the [installation guide](https://docs.ultralytics.com/integrations/agent-skills#installation).
 
+## 🔌 MCP server
+
+The skills teach an agent how to use Ultralytics. The [Ultralytics MCP server](https://docs.ultralytics.com/platform/mcp) lets it act in your Ultralytics account: inspect projects, models, and datasets, import and label data, train, export, and deploy. It has one tool for each REST API operation. You sign in with your Ultralytics account and choose what the agent may do, so there is no API key to create.
+
+Server URL: `https://platform.ultralytics.com/mcp`
+
+```bash
+claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
+codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+```
+
+In Claude and ChatGPT, add it as a custom connector by its URL. The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Gemini CLI.
+
 ## 🛠️ Design notes
 
 - Skills are divided by lifecycle stage and user intent, not by model family.

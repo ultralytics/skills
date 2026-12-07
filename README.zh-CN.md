@@ -104,6 +104,19 @@ codex plugin add yolo@ultralytics
 
 将 `plugins/yolo/skills/` 下的文件夹复制（或创建符号链接）到智能体的 Skills 目录中，或参阅[安装指南](https://docs.ultralytics.com/integrations/agent-skills#installation)。
 
+## 🔌 MCP 服务器
+
+技能教会智能体如何使用 Ultralytics；[Ultralytics MCP 服务器](https://docs.ultralytics.com/platform/mcp)则让它在您的 Ultralytics 账户中执行操作：查看项目、模型和数据集，导入和标注数据，训练、导出和部署。每个 REST API 操作对应一个工具。您使用 Ultralytics 账户登录并选择智能体可以执行的操作，无需创建 API 密钥。
+
+服务器 URL：`https://platform.ultralytics.com/mcp`
+
+```bash
+claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
+codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+```
+
+在 Claude 和 ChatGPT 中，通过 URL 将其添加为自定义连接器。[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用以及 Cursor、VS Code 和 Gemini CLI 的步骤。
+
 ## 🛠️ 设计说明
 
 - Skills 按生命周期阶段和用户意图划分，而不是按模型系列划分。
