@@ -1,7 +1,7 @@
 {
-  "name": "ultralytics-platform",
+  "name": "ultralytics",
   "version": "0.1.0",
-  "description": "Connect to your Ultralytics Platform account: manage datasets, train Ultralytics YOLO models on cloud GPUs, and export and deploy them, with one tool per Platform API operation.",
+  "description": "Connect to your Ultralytics account: manage datasets, train Ultralytics YOLO models on cloud GPUs, and export and deploy them, with one tool per API operation.",
   "author": {
     "name": "Ultralytics",
     "email": "hello@ultralytics.com",
@@ -19,15 +19,14 @@
     "annotation",
     "cloud-training",
     "deployment",
-    "platform",
     "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "interface": {
-    "displayName": "Ultralytics Platform",
+    "displayName": "Ultralytics",
     "shortDescription": "Datasets, training, deployment",
-    "longDescription": "Ultralytics Platform is where teams build computer vision models end to end: collect and annotate images, train Ultralytics YOLO models on cloud GPUs, compare runs, export, and deploy. This plugin connects ChatGPT and Codex to your Platform account with the same operations as the Platform API, one tool per operation.\n\nAsk it to list and search your projects, models, and datasets; inspect dataset images, class statistics, and versions; import data and auto-annotate images; detect objects in an image from its URL; estimate, start, and monitor cloud training; export models; and create, monitor, and call dedicated deployments. It can also show storage, usage, and billing history, and restore items from trash.\n\nYou choose what it may do when you connect: View, Create and edit, Train and deploy, and Delete are separate permissions, and you can change or remove access at any time in Platform under Settings > AI assistants. Tool calls cannot carry files, so local images and archives are uploaded in Platform; prediction tools take a public image URL or a base64 image. Requires an Ultralytics Platform account.",
+    "longDescription": "Ultralytics is where teams build computer vision models end to end: collect and annotate images, train Ultralytics YOLO models on cloud GPUs, compare runs, export, and deploy. This plugin connects ChatGPT and Codex to your Ultralytics account with the same operations as the Ultralytics API, one tool per operation.\n\nAsk it to list and search your projects, models, and datasets; inspect dataset images, class statistics, and versions; import data and auto-annotate images; detect objects in an image from its URL; estimate, start, and monitor cloud training; export models; and create, monitor, and call dedicated deployments. It can also show storage, usage, and billing history, and restore items from trash.\n\nYou choose what it may do when you connect: View, Create and edit, Train and deploy, and Delete are separate permissions, and you can change or remove access at any time in your account under Settings > AI assistants. Tool calls cannot carry files, so local images and archives are uploaded at platform.ultralytics.com; prediction tools take a public image URL or a base64 image. Requires an Ultralytics account.",
     "developerName": "Ultralytics",
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],
@@ -46,7 +45,7 @@
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/ultralytics-platform/SKILL.md",
+      "onboardingSkill": "./skills/ultralytics/SKILL.md",
       "review": {
         "test_cases": {
           "positive": [
@@ -97,10 +96,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "This plugin does not sell products or process payments. Cloud training and deployments use credits the user already holds in their Ultralytics Platform account."
+        "commerce_description": "This plugin does not sell products or process payments. Cloud training and deployments use credits the user already holds in their Ultralytics account."
       },
       "publication": {
-        "release_notes": "Initial release: the Ultralytics Platform connector, with one tool per Platform API operation and four permissions the user chooses when connecting."
+        "release_notes": "Initial release: the Ultralytics connector, with one tool per API operation and four permissions the user chooses when connecting."
       }
     }
   }
