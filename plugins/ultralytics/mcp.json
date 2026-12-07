@@ -8,11 +8,7 @@
             "type": "oauth",
             "client": {
               "mode": "cimd"
-            },
-            "authorizationUrl": "https://account.ultralytics.com/api/auth/oauth2/authorize",
-            "tokenUrl": "https://account.ultralytics.com/api/auth/oauth2/token",
-            "baseScopes": ["read", "write", "compute", "delete", "offline_access"],
-            "defaultScopes": ["read", "write", "compute", "delete", "offline_access"]
+            }
           }
         }
       }
