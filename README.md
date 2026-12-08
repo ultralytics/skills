@@ -115,7 +115,7 @@ claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp
 codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
 ```
 
-In Claude and ChatGPT, add it as a custom connector by its URL. The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Gemini CLI.
+In Claude, connect Ultralytics from the [connectors directory](https://claude.ai/customize/connectors). In ChatGPT, add it as a custom MCP server by its URL. The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Gemini CLI.
 
 ## 🛠️ Design notes
 
