@@ -99,7 +99,7 @@
         "commerce_description": "This plugin does not sell products or process payments. Cloud training and deployments use credits the user already holds in their Ultralytics account."
       },
       "publication": {
-        "release_notes": "The skill now warns that deleting a project or model permanently deletes its deployments, and names where connected apps are managed: Settings > Integrations > AI assistants."
+        "release_notes": "The skill now confirms before any credit-spending call, warns that deleting a project or model cancels its training and permanently deletes its deployments, and names where connected apps are managed: Settings > Integrations > AI assistants."
       }
     }
   }
