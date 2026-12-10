@@ -46,9 +46,15 @@ pip install ultralytics
 无需终端：在网页版、桌面版或移动版中，直接从内置的插件目录添加本插件。
 
 - **ChatGPT**：打开插件目录中的 [Ultralytics YOLO](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)，或在 **Plugins** 中搜索。
-- **Claude**：即将上线。上线之前，请使用下方的 Claude Code 命令。
+- **Claude**：打开插件目录中的 [Ultralytics YOLO](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory)，然后选择 **Add**。
 
 ### Claude Code
+
+```bash
+claude plugin install ultralytics-yolo@anthropic-plugin-directory
+```
+
+如需跟随本仓库的最新提交，而不是目录中已审核的版本：
 
 ```bash
 claude plugin marketplace add ultralytics/skills

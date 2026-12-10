@@ -46,9 +46,15 @@ For alternative installation methods, including [Conda](https://anaconda.org/con
 No terminal needed: add the plugin from the built-in plugin directory on web, desktop, or mobile.
 
 - **ChatGPT**: open [Ultralytics YOLO](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62) in the plugin directory, or search for it under **Plugins**.
-- **Claude**: coming soon. Until the listing is live, use the Claude Code commands below.
+- **Claude**: open [Ultralytics YOLO](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) in the plugin directory and select **Add**.
 
 ### Claude Code
+
+```bash
+claude plugin install ultralytics-yolo@anthropic-plugin-directory
+```
+
+To follow this repository's latest commit instead of the directory's reviewed version:
 
 ```bash
 claude plugin marketplace add ultralytics/skills
