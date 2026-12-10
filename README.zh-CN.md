@@ -121,7 +121,7 @@ claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp
 codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
 ```
 
-在 Claude 中，从[连接器目录](https://claude.ai/directory/ultralytics)连接 Ultralytics。在 ChatGPT 中，通过 URL 将其添加为自定义 MCP 服务器。[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用以及 Cursor、VS Code 和 Gemini CLI 的步骤。
+在 Claude 中，从[连接器目录](https://claude.ai/directory/ultralytics)连接 Ultralytics。在 ChatGPT 中，打开插件目录中的 [Ultralytics](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203)。[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用以及 Cursor、VS Code 和 Gemini CLI 的步骤。
 
 ## 🛠️ 设计说明
 
