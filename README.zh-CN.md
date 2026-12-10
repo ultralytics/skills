@@ -46,9 +46,15 @@ pip install ultralytics
 无需终端：在网页版、桌面版或移动版中，直接从内置的插件目录添加本插件。
 
 - **ChatGPT**：打开插件目录中的 [Ultralytics YOLO](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)，或在 **Plugins** 中搜索。
-- **Claude**：即将上线。上线之前，请使用下方的 Claude Code 命令。
+- **Claude**：打开插件目录中的 [Ultralytics YOLO](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory)，然后选择 **Add**。
 
 ### Claude Code
+
+```bash
+claude plugin install ultralytics-yolo@anthropic-plugin-directory
+```
+
+如需跟随本仓库的最新提交，而不是目录中已审核的版本：
 
 ```bash
 claude plugin marketplace add ultralytics/skills
@@ -103,6 +109,19 @@ codex plugin add yolo@ultralytics
 ### 其他智能体（Cursor、Gemini CLI 等）
 
 将 `plugins/yolo/skills/` 下的文件夹复制（或创建符号链接）到智能体的 Skills 目录中，或参阅[安装指南](https://docs.ultralytics.com/integrations/agent-skills#installation)。
+
+## 🔌 MCP 服务器
+
+技能教会智能体如何使用 Ultralytics；[Ultralytics MCP 服务器](https://docs.ultralytics.com/platform/mcp)则让它在您的 Ultralytics 账户中执行操作：查看项目、模型和数据集，导入和标注数据，训练、导出和部署。每个 REST API 操作对应一个工具。您使用 Ultralytics 账户登录并选择智能体可以执行的操作，无需创建 API 密钥。
+
+服务器 URL：`https://platform.ultralytics.com/mcp`
+
+```bash
+claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
+codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+```
+
+在 Claude 中，从[连接器目录](https://claude.ai/directory/ultralytics)连接 Ultralytics。在 ChatGPT 中，打开插件目录中的 [Ultralytics](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203)。[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用以及 Cursor、VS Code 和 Gemini CLI 的步骤。
 
 ## 🛠️ 设计说明
 

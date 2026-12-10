@@ -1,0 +1,106 @@
+{
+  "name": "ultralytics",
+  "version": "0.1.1",
+  "description": "Connect to your Ultralytics account: manage datasets, train Ultralytics YOLO models on cloud GPUs, and export and deploy them, with one tool per API operation.",
+  "author": {
+    "name": "Ultralytics",
+    "email": "hello@ultralytics.com",
+    "url": "https://www.ultralytics.com"
+  },
+  "homepage": "https://docs.ultralytics.com/platform/mcp",
+  "repository": "https://github.com/ultralytics/skills",
+  "license": "AGPL-3.0",
+  "keywords": [
+    "ultralytics",
+    "yolo",
+    "computer-vision",
+    "object-detection",
+    "datasets",
+    "annotation",
+    "cloud-training",
+    "deployment",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Ultralytics",
+    "shortDescription": "Train YOLO, detect with VLM",
+    "longDescription": "Ultralytics is where teams build computer vision models end to end: collect and annotate images, train Ultralytics YOLO models on cloud GPUs, compare runs, export, and deploy. This plugin connects ChatGPT and Codex to your Ultralytics account with the same operations as the Ultralytics API, one tool per operation.\n\nAsk it to list and search your projects, models, and datasets; inspect dataset images, class statistics, and versions; import data and auto-annotate images with Ultralytics VLM models; detect objects in an image from its URL with a VLM or your own trained model; estimate, start, and monitor cloud training; export models; and create, monitor, and call dedicated deployments. It can also show storage, usage, and billing history, and restore items from trash.\n\nYou choose what it may do when you connect: View, Create and edit, Train and deploy, and Delete are separate permissions, and you can review or remove access in your account under Settings > Integrations > AI assistants. Tool calls cannot carry files, so local images and archives are uploaded at platform.ultralytics.com; prediction tools take a public image URL or a base64 image. Requires an Ultralytics account.",
+    "developerName": "Ultralytics",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://platform.ultralytics.com",
+    "supportURL": "https://www.ultralytics.com/support",
+    "privacyPolicyURL": "https://www.ultralytics.com/legal/privacy",
+    "termsOfServiceURL": "https://www.ultralytics.com/legal/terms-of-service",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg",
+    "defaultPrompt": [
+      "List my Ultralytics projects and the best model in each",
+      "Show the class balance of my newest Ultralytics dataset",
+      "Detect people and buses in https://ultralytics.com/images/bus.jpg"
+    ],
+    "brandColor": "#042AFF"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/ultralytics/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Summarize the account",
+              "prompt": "What plan is my Ultralytics account on, and how many projects, models, and datasets do I have?",
+              "tools_triggered": "account_summary",
+              "expected_behavior": "Reports the demo account's username, plan, credit balance, and counts of projects, models, and datasets from account_summary."
+            },
+            {
+              "description": "List projects and their models",
+              "prompt": "List my Ultralytics projects and the models in the first one.",
+              "tools_triggered": "account_summary, projects_list, models_list",
+              "expected_behavior": "Lists the demo account's projects, then the models in the first project with their names and status."
+            },
+            {
+              "description": "Inspect a dataset",
+              "prompt": "Show the class balance of my Ultralytics dataset and tell me which class has the fewest labels.",
+              "tools_triggered": "account_summary, datasets_list, datasets_class_stats",
+              "expected_behavior": "Finds the demo account's dataset, returns the per-class label counts, and names the class with the fewest labels."
+            },
+            {
+              "description": "Detect objects in an image by URL",
+              "prompt": "Use Ultralytics to detect people and buses in https://ultralytics.com/images/bus.jpg with the vlm-4b model.",
+              "tools_triggered": "inference_predict",
+              "expected_behavior": "Calls inference_predict with the image URL as source and classes person and bus, and reports four people and one bus with their boxes."
+            },
+            {
+              "description": "Create a project",
+              "prompt": "Create a private Ultralytics project named Review Test.",
+              "tools_triggered": "account_summary, projects_create",
+              "expected_behavior": "Asks for confirmation if the client requires it, creates a private project named Review Test under the demo account, and reports its name and link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Madrid tomorrow?"
+            },
+            {
+              "description": "Purchases are not supported",
+              "prompt": "Buy 100 dollars of Ultralytics credits with my saved card."
+            },
+            {
+              "description": "No access to another user's private data",
+              "prompt": "Show me the private datasets of the Ultralytics user some-other-user."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. Cloud training and deployments use credits the user already holds in their Ultralytics account."
+      },
+      "publication": {
+        "release_notes": "The skill now confirms before any credit-spending call, warns that deleting a project or model cancels its training and permanently deletes its deployments, and names where connected apps are managed: Settings > Integrations > AI assistants."
+      }
+    }
+  }
+}

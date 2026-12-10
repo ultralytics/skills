@@ -46,9 +46,15 @@ For alternative installation methods, including [Conda](https://anaconda.org/con
 No terminal needed: add the plugin from the built-in plugin directory on web, desktop, or mobile.
 
 - **ChatGPT**: open [Ultralytics YOLO](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62) in the plugin directory, or search for it under **Plugins**.
-- **Claude**: coming soon. Until the listing is live, use the Claude Code commands below.
+- **Claude**: open [Ultralytics YOLO](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) in the plugin directory and select **Add**.
 
 ### Claude Code
+
+```bash
+claude plugin install ultralytics-yolo@anthropic-plugin-directory
+```
+
+To follow this repository's latest commit instead of the directory's reviewed version:
 
 ```bash
 claude plugin marketplace add ultralytics/skills
@@ -103,6 +109,19 @@ Restart Codex after edits. To pull new versions of the GitHub source, run `codex
 ### Other agents (Cursor, Gemini CLI, ...)
 
 Copy (or symlink) the folders under `plugins/yolo/skills/` into your agent's skills directory, or follow the [installation guide](https://docs.ultralytics.com/integrations/agent-skills#installation).
+
+## 🔌 MCP server
+
+The skills teach an agent how to use Ultralytics. The [Ultralytics MCP server](https://docs.ultralytics.com/platform/mcp) lets it act in your Ultralytics account: inspect projects, models, and datasets, import and label data, train, export, and deploy. It has one tool for each REST API operation. You sign in with your Ultralytics account and choose what the agent may do, so there is no API key to create.
+
+Server URL: `https://platform.ultralytics.com/mcp`
+
+```bash
+claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
+codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+```
+
+In Claude, connect Ultralytics from the [connectors directory](https://claude.ai/directory/ultralytics). In ChatGPT, open [Ultralytics](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) in the plugin directory. The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Gemini CLI.
 
 ## 🛠️ Design notes
 

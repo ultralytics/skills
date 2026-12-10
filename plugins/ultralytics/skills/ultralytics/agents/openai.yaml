@@ -1,0 +1,6 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+
+interface:
+  display_name: "Ultralytics"
+  short_description: "Work in your Ultralytics account with its tools"
+  default_prompt: "Use $ultralytics to list my projects and their best models."
