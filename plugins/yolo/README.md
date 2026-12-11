@@ -1,12 +1,14 @@
 # Ultralytics YOLO plugin
 
-Agent skills for [Ultralytics YOLO](https://docs.ultralytics.com) and [Ultralytics Platform](https://docs.ultralytics.com/platform): model selection, datasets and annotation, training, tuning, inference, export, and deployment. The same skills serve Claude Code and Codex. The skill list, Codex installation, and design notes are in the [repository README](https://github.com/ultralytics/skills).
+Agent skills for [Ultralytics YOLO](https://docs.ultralytics.com) and [Ultralytics Platform](https://docs.ultralytics.com/platform): model selection, datasets and annotation, training, tuning, inference, export, and deployment. The same skills serve ChatGPT, Claude, Claude Code, and Codex. The skill list, installation for each app, and design notes are in the [repository README](https://github.com/ultralytics/skills).
 
 Install in Claude Code:
 
 ```
-/plugin install yolo --marketplace ultralytics/skills
+claude plugin install ultralytics-yolo@anthropic-plugin-directory
 ```
+
+This plugin guides an agent; it does not sign in to anything. To let an assistant act in your Ultralytics account, add the separate [Ultralytics](https://docs.ultralytics.com/platform/mcp) connector.
 
 ## What it runs, sends, and fetches
 
