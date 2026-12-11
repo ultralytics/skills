@@ -8,7 +8,7 @@ Install in Claude Code:
 claude plugin install ultralytics-yolo@anthropic-plugin-directory
 ```
 
-This plugin guides an agent; it does not sign in to anything. To let an assistant act in your Ultralytics account, add the separate [Ultralytics](https://docs.ultralytics.com/platform/mcp) connector.
+To let an assistant act in your Ultralytics account without an API key, add the separate [Ultralytics](https://docs.ultralytics.com/platform/mcp) MCP server.
 
 ## What it runs, sends, and fetches
 
