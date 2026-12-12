@@ -1,6 +1,6 @@
 # Ultralytics YOLO plugin
 
-Agent skills for [Ultralytics YOLO](https://docs.ultralytics.com) and [Ultralytics Platform](https://docs.ultralytics.com/platform): model selection, datasets and annotation, training, tuning, inference, export, and deployment. The same skills serve ChatGPT, Claude, Claude Code, and Codex. The skill list, installation for each app, and design notes are in the [repository README](https://github.com/ultralytics/skills).
+Agent skills for [Ultralytics YOLO](https://docs.ultralytics.com) and [Ultralytics Platform](https://docs.ultralytics.com/platform): model selection, datasets and annotation, training, tuning, inference, export, and deployment. The same skills serve ChatGPT, Claude, Claude Code, Codex, and Antigravity CLI. The skill list, installation for each app, and design notes are in the [repository README](https://github.com/ultralytics/skills).
 
 Install in Claude Code:
 
