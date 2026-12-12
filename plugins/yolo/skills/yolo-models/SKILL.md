@@ -71,7 +71,7 @@ Only go here for research/unusual constraints; for normal work fine-tune the sto
 
 ## Related pages
 
-- `weights-catalog.md` (this folder) — read for package-known weight patterns and specialized official assets. Do not guess weight names.
+- [`weights-catalog.md`](weights-catalog.md) (this folder) — read for package-known weight patterns and specialized official assets. Do not guess weight names.
 
 ## Verify against the installed version
 

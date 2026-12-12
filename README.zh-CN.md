@@ -23,7 +23,7 @@
 | [`yolo-export`](plugins/yolo/skills/yolo-export/SKILL.md)       | Platform/本地 ONNX/TensorRT/CoreML/Core AI/OpenVINO/LiteRT/NPU 导出、量化和基准测试         |
 | [`platform-cli`](plugins/yolo/skills/platform-cli/SKILL.md)     | 通过 `ul cloud` 脚本化操作 Platform：资源、数据集检查、云端训练、模型分析、导出、部署、用量 |
 
-每个 Skill 都由一个 `SKILL.md`（操作步骤、决策表和注意事项）和 `agents/openai.yaml` 中的 Codex 与 ChatGPT 展示元数据组成。随版本变化的目录信息（权重名称、参数表、导出格式）保存在同一目录的配套文件中。软件包信息基于 `ultralytics` v8.4.218；Platform 流程基于当前的 [Platform 文档](https://docs.ultralytics.com/platform)。
+每个 Skill 都由一个 `SKILL.md`（操作步骤、决策表和注意事项）和 `agents/openai.yaml` 中的 Codex 与 ChatGPT 展示元数据组成。随版本变化的目录信息（权重名称、参数表、导出格式）保存在同一目录的配套文件中。软件包信息基于 `ultralytics` v8.4.235；Platform 流程基于当前的 [Platform 文档](https://docs.ultralytics.com/platform)。
 
 ## 📦 安装
 
@@ -35,7 +35,7 @@
 pip install ultralytics
 ```
 
-在 Python 3.11+ 环境中，这同时会安装 `platform-cli` Skill 使用的 `ul` CLI；它随 [`ultralytics-platform`](https://pypi.org/project/ultralytics-platform/) 依赖提供，也可以单独安装该包。
+在 Python 3.11+ 环境中，这同时会安装 `platform-cli` Skill 使用的 `ul` CLI；它随 [`ultralytics-platform`](https://pypi.org/project/ultralytics-platform/) 依赖提供，也可以单独安装该包。运行 `ul version` 确认当前终端使用的是 Platform CLI。如果 macOS 调用了系统自带的 `/usr/bin/ul`，请激活安装该包的 Python 环境，或运行 `python -m ultralytics_platform.cli version`。
 
 如需其他安装方式，包括 [Conda](https://anaconda.org/conda-forge/ultralytics)、[Docker](https://hub.docker.com/r/ultralytics/ultralytics) 和通过 Git 从源码构建，请参阅[快速入门指南](https://docs.ultralytics.com/quickstart)。
 

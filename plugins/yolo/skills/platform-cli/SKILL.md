@@ -12,12 +12,15 @@ For app code, the same operations form a typed Python client: `from ultralytics_
 
 ```bash
 pip install ultralytics        # or `pip install ultralytics-platform`
+ul version                     # check which CLI and packages are installed
 ul cloud account summary       # confirms the CLI is signed in
 ul cloud --help                # every resource and operation
 ul cloud training start --help # one operation's arguments, types, and choices
 ```
 
-Only running `ul cloud` commands needs a signed-in CLI; explaining or planning them does not. When the execution environment supplies credentials, use them as they are; otherwise the user signs in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys). Never ask for, print, or pass a key yourself.
+If macOS resolves `ul` to `/usr/bin/ul`, activate the environment containing `ultralytics-platform` or replace `ul` with `python -m ultralytics_platform.cli`.
+
+Use `--help` and explain commands without signing in. Check the active account before accessing Platform data. When the execution environment supplies credentials, use them as they are; otherwise the user signs in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys). Never ask for, print, or pass a key yourself.
 
 ## Canonical command shapes
 
@@ -38,7 +41,7 @@ Argument rules:
 - Arguments are SDK Python names as `key=value` (`gpu_type`, `project_id`), never `--key value`. A boolean key given without `=value` means `true`. Quote JSON for the shell.
 - An operation takes one `body=` JSON object exactly when its help lists `body (dict[str, Any])`. These are the operations whose API request is a union of shapes: `models create`, `deployments update`, `images update`, `lifecycle delete-trash`, `datasets ingest`, `datasets create-batch`, `upload signed-url`, `storage-integrations create`/`discover`, and `models predict`/`deployments predict`. Every other operation takes flat fields; nested objects such as `train_args`, `metadata`, and `args` are still JSON values.
 - Object and array values accept `@file.json` or `@-` for stdin. Multipart binaries such as the predict `file` field accept `@path` only.
-- For body keys and value types, read only the operation's request schema, such as `paths["/api/models"].post.requestBody`, from the production contract at `https://platform.ultralytics.com/openapi.json`, instead of guessing or loading the whole file.
+- For body keys and value types, read only the operation's request schema, such as `paths["/v1/models"].post.requestBody`, from the production contract at `https://platform.ultralytics.com/openapi.json`, instead of guessing or loading the whole file.
 
 Behavior rules:
 
@@ -49,6 +52,8 @@ Behavior rules:
 - Display names, URL slugs, database IDs, and URIs are distinct. Training data is `ul://OWNER/datasets/DATASET`; starting weights are a checkpoint name or `ul://OWNER/PROJECT/MODEL`. Carry returned IDs and slugs into the next command; retrieve missing identifiers instead of inferring them from names or URLs; `dataset=` takes a dataset slug, never a `datasetId` (a model's dataset is `model.dataset.owner` and `model.dataset.dataset` from `models retrieve`). Take a named dataset's or project's slug from its listing before retrieving it.
 
 ## Working method
+
+Read the relevant [workflow](workflows.md) before running commands. It covers operation-specific limits, pagination, and side effects.
 
 1. Resolve the requested outcome and target. Use exact supplied identifiers; otherwise list and pick one unambiguous match. For several matches, inspect distinguishing metadata and ask when the target or consequence stays ambiguous. When a named resource is not found, say so and offer the closest matches; never substitute another one. A bounded listing does not prove absence; broaden discovery or report what was searched. Look up every dataset, project, or model the user names before answering about it; never say one is missing or not visible before looking. A page URL's first path segment is its owner, which may not be the signed-in user. Find new public datasets with `explore search q=... type=datasets`, one short keyword at a time (`aerial`, then `UAV`), narrowed with `task`, `min_images`, or `max_images`. Explore dataset search ranks exact and whole-word name, tag, class, and description matches first, then datasets whose images match the term by content; project search matches the term at the start of a word. Before recommending a public dataset for training, verify clone eligibility, labels, and splits. If none match or search fails, say so.
 2. Read current state when it affects the change (visibility, status, existing children).
@@ -137,6 +142,6 @@ Operation help already says what each command does. These are the side effects a
 
 ## Related pages
 
-- `workflows.md` — read the relevant workflow before running commands. Includes dataset inspection, model analysis, and similarity search.
+- [`workflows.md`](workflows.md) — [dataset inspection](workflows.md#dataset-inspection-and-analysis) and [model analysis and similarity](workflows.md#model-analysis-and-similarity).
 
 The installed CLI is the authority: `ul version` shows the versions, `ul cloud <resource> <operation> --help` lists valid arguments and choices, and error text beats any command shape or caveat in this file. For endpoint semantics, the [Platform API reference](https://docs.ultralytics.com/platform/api) and the live `/openapi.json` win over memory.

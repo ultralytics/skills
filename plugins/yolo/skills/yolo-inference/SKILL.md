@@ -75,47 +75,71 @@ Saving/drawing: `save`, `save_txt`, `save_conf`, `save_crop`, `show`, `line_widt
 
 ## Results API
 
-Each `Results` has the task's payload — `.boxes`, `.masks`, `.keypoints`, `.probs` (classify), `.obb`, `.semantic_mask`, `.depth` — plus `.names` (id→name), `.orig_img` (BGR), `.speed`, and methods `.plot()`, `.show()`, `.save()`, `.save_txt()`, `.save_crop()`, and `.summary()`. The only exporters are `to_df()`, `to_csv()`, and `to_json()`.
+For an object detector, count detections by class and read the box coordinates.
 
 ```python
-r = results[0]
-r.boxes.xyxy / .xywh / .xyxyn / .xywhn   # (N,4) boxes, pixel / normalized
-r.boxes.conf, r.boxes.cls, r.boxes.id    # confidence, class ids, track ids (track mode)
-r.masks.xy                                # list of (K,2) pixel polygons per instance
-r.keypoints.xy, r.keypoints.conf          # (N,K,2), (N,K)
-r.probs.top1, r.probs.top1conf            # classify; r.names[r.probs.top1] → label
-r.obb.xyxyxyxy, r.obb.xywhr               # oriented boxes
-
 from collections import Counter
-counts = Counter(r.names[int(c)] for c in r.boxes.cls)   # count per class
+
+from ultralytics import YOLO
+
+r = YOLO("yolo26n.pt")("https://ultralytics.com/images/bus.jpg")[0]
+counts = Counter(r.names[int(c)] for c in r.boxes.cls)
+print(counts, r.boxes.xyxy.shape)
 ```
+
+Read only the fields for the model's task. Each `Results` object also carries `names` (class ID to label), `orig_img` (BGR), and `speed`.
+
+| Task                  | Result fields                                           | Interpretation                                                                          |
+| --------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Detection             | `r.boxes.xyxy`, `xywh`, `xyxyn`, `xywhn`, `conf`, `cls` | One row per detection. Coordinates are in pixels or normalized for names ending in `n`. |
+| Instance segmentation | `r.boxes`, `r.masks.xy`                                 | Pixel polygons aligned with boxes. Check `r.masks is not None` first.                   |
+| Semantic segmentation | `r.semantic_mask.data[y, x]`                            | Class ID at a pixel.                                                                    |
+| Depth                 | `r.depth.data[y, x]`                                    | Estimated distance in meters at a pixel.                                                |
+| Classification        | `r.probs.top1`, `r.probs.top1conf`                      | Use `r.names[r.probs.top1]` for the image label.                                        |
+| Pose                  | `r.keypoints.xy`, `r.keypoints.conf`                    | Pixel coordinates of shape `(N, K, 2)` and optional confidence of shape `(N, K)`.       |
+| Oriented detection    | `r.obb.xyxyxyxy`, `r.obb.xywhr`                         | Four corners or center, size, and rotation in radians.                                  |
+
+Use `.plot()`, `.show()`, `.save()`, `.save_txt()`, `.save_crop()`, and `.summary()`. The only exporters are `to_df()`, `to_csv()`, and `to_json()`.
 
 `model.embed("https://ultralytics.com/images/bus.jpg")` returns feature vectors (similarity search, clustering).
 
 ## Tracking (persistent IDs across frames)
 
 ```python
-for r in model.track("video.mp4", stream=True):
-    ids = r.boxes.id  # tensor of track ids, or None
+from ultralytics import YOLO
 
-# Frame-by-frame loop with your own capture: persist=True is REQUIRED
-r = model.track(frame, persist=True)[0]  # else the tracker resets every frame
+model = YOLO("yolo26n.pt")
+for r in model.track("https://ultralytics.com/assets/solutions_ci_demo.mp4", stream=True):
+    tracks = r.obb if r.obb is not None else r.boxes
+    if tracks.id is not None:
+        print(tracks.id.int().tolist())
 ```
 
-- Six trackers, selected with `tracker=`: **`tracktrack.yaml` (default)**, `botsort.yaml`, `bytetrack.yaml`, `ocsort.yaml`, `deepocsort.yaml`, `fasttrack.yaml`. ByteTrack is lightest; BoT-SORT/TrackTrack/DeepOCSORT support ReID (`with_reid: True`) and camera-motion compensation (`gmc_method`).
-- Custom behavior: copy the YAML from `ultralytics/cfg/trackers/`, tweak (`track_buffer` = frames a lost track survives, `track_high_thresh`), pass your path.
-- Tracking accepts all predict args but defaults to `conf=0.1` so trackers see low-confidence boxes. Always guard `r.boxes.id is not None`.
+For consecutive frames from your own capture loop, use `model.track(frame, persist=True)[0]` to keep IDs across calls.
+
+- Select one of seven trackers with `tracker=`. **`ultralytics-tracker.yaml`** is the default since v8.4.231. It uses motion and native appearance features on compatible PyTorch models. For supported exports, set [`embed=1`](https://docs.ultralytics.com/modes/export#feature-map-outputs) during export to retain appearance matching.
+- Use `bytetrack.yaml` for a motion-only baseline. `botsort.yaml`, `tracktrack.yaml`, and `deepocsort.yaml` support optional ReID (`with_reid: True`) and camera-motion compensation (`gmc_method`). Other choices are `ocsort.yaml` and `fasttrack.yaml`.
+- Copy the selected YAML from `ultralytics/cfg/trackers/` and pass its path to `tracker=`. Tune `max_age` in seconds for Ultralytics Tracker or `track_buffer` in frames for ByteTrack.
+- Tracking accepts all predict args but defaults to `conf=0.1` so trackers see low-confidence boxes. Track IDs can be `None` until the tracker assigns them.
 
 ## Annotated-video writing pattern
 
 ```python
 import cv2
 
-cap = cv2.VideoCapture("in.mp4")
-w, h, fps = (int(cap.get(p)) for p in (cv2.CAP_PROP_FRAME_WIDTH, cv2.CAP_PROP_FRAME_HEIGHT, cv2.CAP_PROP_FPS))
-out = cv2.VideoWriter("out.mp4", cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
-for r in model.track("in.mp4", stream=True):
-    out.write(r.plot())  # .plot() returns annotated BGR frame
+from ultralytics import YOLO
+from ultralytics.utils.checks import check_file
+
+model = YOLO("yolo26n.pt")
+cap = cv2.VideoCapture(check_file("https://ultralytics.com/assets/solutions_ci_demo.mp4"))
+size = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+out = cv2.VideoWriter("out.mp4", cv2.VideoWriter_fourcc(*"mp4v"), cap.get(cv2.CAP_PROP_FPS), size)
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    r = model.track(frame, persist=True)[0]
+    out.write(r.plot())  # annotated BGR frame
 cap.release()
 out.release()
 ```
@@ -144,6 +168,6 @@ out.release()
 
 ## Related pages
 
-- `solutions.md` (this folder) — read BEFORE hand-rolling counting, heatmaps, speed estimation, zone logic, queues, parking, workout counting, or privacy blurring: a prebuilt Solution almost certainly exists.
+- [`solutions.md`](solutions.md) (this folder) — read BEFORE hand-rolling counting, heatmaps, speed estimation, zone logic, queues, parking, workout counting, or privacy blurring: a prebuilt Solution almost certainly exists.
 
 If the installed version rejects an argument, trust the error text and `yolo cfg` over this file.

@@ -48,7 +48,7 @@ model = YOLO("best.onnx")  # or best.engine, best_openvino_model/, ...
 | Cross-platform / unsure                                          | `onnx`                                                                               | runs everywhere; start here, specialize when latency demands                                               |
 | NPUs (Rockchip/Qualcomm/Hailo/Huawei/Sony/Axelera/DeepX/AMD/NXP) | `rknn` / `qnn` / `hailo` / `ascend` / `imx` / `axelera` / `deepx` / `xilinx` / `nxp` | `name=` selects the exact chip for rknn/qnn/hailo/ascend/xilinx                                            |
 
-Full local export matrix with per-format supported args: `format-matrix.md` (this folder).
+See the [export matrix](format-matrix.md) for supported arguments and file types. For tracking with appearance features, use `embed=1` on supported formats.
 
 ## Key arguments
 
@@ -106,6 +106,6 @@ Produces the task metric + latency per exportable format **on this machine**. Re
 
 ## Related pages
 
-- `format-matrix.md` — all local export targets, artifacts produced, and supported args. Read when using any format beyond onnx/engine/openvino/coreml.
+- [`format-matrix.md`](format-matrix.md) — all local export targets, artifacts produced, and supported args. Read when using any format beyond onnx/engine/openvino/coreml.
 
 If the installed version rejects an argument, trust the error text (format and quantize errors list valid values) and `yolo cfg` over this file.

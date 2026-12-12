@@ -14,7 +14,7 @@ Hyperparameter tuning is expensive and usually not the bottleneck. Escalate in t
 2. **Train longer** — if val mAP was still rising at the end: more `epochs`, higher `patience`.
 3. **Bigger input** — small objects or mAP<sub>50</sub> ≫ mAP<sub>50-95</sub>: raise `imgsz` (640 → 960/1280).
 4. **Bigger model** — underfitting (train and val both mediocre): n → s → m → l.
-5. **Domain-matched augmentation** — aerial `degrees=180 flipud=0.5`, crowded scenes `mixup=0.1` (plus `copy_paste=0.3` for segment/OBB), color-critical classes lower `hsv_h` (see yolo-training's `training-args.md`).
+5. **Domain-matched augmentation** — aerial `degrees=180 flipud=0.5`, crowded scenes `mixup=0.1` (plus `copy_paste=0.3` for segment/OBB), color-critical classes lower `hsv_h` (see [`training-args.md`](../yolo-training/training-args.md) in `yolo-training`).
 6. **Only now: hyperparameter tuning** — worth ~0.5–2 mAP when everything above is exhausted.
 
 Decision signals: overfitting (val drops while train improves) → more data/aug or smaller model, NOT tuning. Underfitting → bigger model/longer, NOT tuning. Label noise in the confusion matrix → nothing else matters until fixed.

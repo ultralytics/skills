@@ -1,4 +1,4 @@
-# Model asset names (v8.4.218)
+# Model asset names (v8.4.235)
 
 `ultralytics.utils.downloads.GITHUB_ASSETS_NAMES` is the package-known fast-path set, not an exhaustive release catalog. For other names, the downloader queries the `ultralytics/assets` GitHub release (the pinned tag, then latest). Use the exact names and patterns below and official model/task docs; do not guess or interpolate them.
 
@@ -8,11 +8,11 @@ Sizes: `n s m l x` unless noted. Pattern: `{family}{size}{suffix}.pt`.
 
 | Family                                   | Suffixes available                                                            |
 | ---------------------------------------- | ----------------------------------------------------------------------------- |
-| `yolo26`                                 | _(detect)_, `-cls`, `-seg`, `-sem`, `-pose`, `-obb`, `-depth`                 |
+| `yolo26`                                 | _(detect)_, `-seg`, `-sem`, `-depth`, `-cls`, `-pose`, `-obb`                 |
 | `yolo26{size}-objv1`                     | `-150`, `-seg` (Objects365-pretrained)                                        |
-| `yolo11`                                 | _(detect)_, `-cls`, `-seg`, `-pose`, `-obb` (+ `yolo11n-grayscale.pt`)        |
+| `yolo11`                                 | _(detect)_, `-seg`, `-cls`, `-pose`, `-obb` (+ `yolo11n-grayscale.pt`)        |
 | `yolo12`                                 | _(detect only)_                                                               |
-| `yolov8`                                 | _(detect)_, `-cls`, `-seg`, `-pose`, `-obb`, `-oiv7` (+ `yolov8x-pose-p6.pt`) |
+| `yolov8`                                 | _(detect)_, `-seg`, `-cls`, `-pose`, `-obb`, `-oiv7` (+ `yolov8x-pose-p6.pt`) |
 | `yolov5{size}u`, `yolov5{size}6u`        | detect (u = updated head)                                                     |
 | `yolov3u`, `yolov3-sppu`, `yolov3-tinyu` | detect only; no size letter                                                   |
 | `yolov9`                                 | sizes `t s m c e`, detect; `-seg` for `c e`                                   |
