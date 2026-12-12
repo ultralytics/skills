@@ -43,7 +43,7 @@ body:
         - Claude Code
         - Codex
         - Cursor
-        - Gemini CLI
+        - Antigravity CLI
         - Other
     validations:
       required: true

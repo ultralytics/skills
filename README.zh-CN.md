@@ -106,7 +106,7 @@ codex plugin add yolo@ultralytics
 
 </details>
 
-### 其他智能体（Cursor、Gemini CLI 等）
+### 其他智能体（Cursor、Antigravity CLI 等）
 
 将 `plugins/yolo/skills/` 下的文件夹复制（或创建符号链接）到智能体的 Skills 目录中，或参阅[安装指南](https://docs.ultralytics.com/integrations/agent-skills#installation)。
 
@@ -128,7 +128,7 @@ Claude 和 ChatGPT 将技能与 MCP 服务器列为两个独立的条目，可�
 | **Ultralytics YOLO** | 本仓库中的技能：指导 YOLO 代码、`yolo` CLI 和 Platform 工作流 | 安装无需账户；`platform-cli` 需要 API 密钥 | [插件目录](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) | [插件目录](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)         |
 | **Ultralytics**      | MCP 服务器：在您的 Ultralytics 账户中执行操作的工具           | 使用 Ultralytics 账户登录                  | [连接器目录](https://claude.ai/directory/ultralytics)                                                                              | [插件目录](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) |
 
-[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用以及 Cursor、VS Code 和 Gemini CLI 的步骤。
+[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用以及 Cursor、VS Code 和 Antigravity CLI 的步骤。
 
 ## 🛠️ 设计说明
 
