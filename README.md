@@ -106,7 +106,7 @@ Restart Codex after edits. To pull new versions of the GitHub source, run `codex
 
 </details>
 
-### Other agents (Cursor, Gemini CLI, ...)
+### Other agents (Cursor, Antigravity CLI, ...)
 
 Copy (or symlink) the folders under `plugins/yolo/skills/` into your agent's skills directory, or follow the [installation guide](https://docs.ultralytics.com/integrations/agent-skills#installation).
 
@@ -128,7 +128,7 @@ Claude and ChatGPT list the skills and the MCP server as two separate entries. A
 | **Ultralytics YOLO** | The skills in this repository: guidance for YOLO code, the `yolo` CLI, and Platform workflows | None to install; `platform-cli` needs an API key | [Plugin directory](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) | [Plugin directory](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)         |
 | **Ultralytics**      | The MCP server: tools that act in your Ultralytics account                                    | Sign in with Ultralytics                         | [Connectors directory](https://claude.ai/directory/ultralytics)                                                                            | [Plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) |
 
-The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Gemini CLI.
+The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Antigravity CLI.
 
 ## 🛠️ Design notes
 
