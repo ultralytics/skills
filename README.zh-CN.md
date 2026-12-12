@@ -4,7 +4,7 @@
 
 # 🧠 Ultralytics Agent Skills
 
-面向 [Ultralytics Platform](https://platform.ultralytics.com)、[`ultralytics`](https://github.com/ultralytics/ultralytics) Python 包和 `yolo` CLI 的 Agent Skills。它们帮助 AI 编程智能体（Claude Code、Codex、Cursor，以及任何支持 [Agent Skills 格式](https://agentskills.io)的智能体）掌握完整的计算机视觉生命周期：数据/标注 → 训练 → 调优 → 推理/跟踪 → 导出/部署。
+面向 [Ultralytics Platform](https://platform.ultralytics.com)、[`ultralytics`](https://github.com/ultralytics/ultralytics) Python 包和 `yolo` CLI 的 Agent Skills。它们帮助 AI 编程智能体（Claude Code、Codex、Antigravity CLI、Cursor，以及任何支持 [Agent Skills 格式](https://agentskills.io)的智能体）掌握完整的计算机视觉生命周期：数据/标注 → 训练 → 调优 → 推理/跟踪 → 导出/部署。
 
 [![CI](https://github.com/ultralytics/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/ultralytics/skills/actions/workflows/ci.yml) [![Ultralytics Actions](https://github.com/ultralytics/skills/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/skills/actions/workflows/format.yml)
 
@@ -106,7 +106,15 @@ codex plugin add yolo@ultralytics
 
 </details>
 
-### 其他智能体（Cursor、Antigravity CLI 等）
+### Antigravity CLI
+
+```bash
+agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/yolo
+```
+
+要更新，请再次运行同一命令，它会替换已安装的副本。
+
+### 其他智能体（Cursor 等）
 
 将 `plugins/yolo/skills/` 下的文件夹复制（或创建符号链接）到智能体的 Skills 目录中，或参阅[安装指南](https://docs.ultralytics.com/integrations/agent-skills#installation)。
 
@@ -119,6 +127,7 @@ codex plugin add yolo@ultralytics
 ```bash
 claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
 codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+agy mcp add ultralytics https://platform.ultralytics.com/mcp                     # Antigravity CLI
 ```
 
 Claude 和 ChatGPT 将技能与 MCP 服务器列为两个独立的条目，可以添加其中一个，也可以两个都添加：
@@ -128,7 +137,7 @@ Claude 和 ChatGPT 将技能与 MCP 服务器列为两个独立的条目，可�
 | **Ultralytics YOLO** | 本仓库中的技能：指导 YOLO 代码、`yolo` CLI 和 Platform 工作流 | 安装无需账户；`platform-cli` 需要 API 密钥 | [插件目录](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) | [插件目录](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)         |
 | **Ultralytics**      | MCP 服务器：在您的 Ultralytics 账户中执行操作的工具           | 使用 Ultralytics 账户登录                  | [连接器目录](https://claude.ai/directory/ultralytics)                                                                              | [插件目录](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) |
 
-[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用以及 Cursor、VS Code 和 Antigravity CLI 的步骤。
+[设置指南](https://docs.ultralytics.com/platform/mcp#connect)提供了各应用的步骤，包括 Antigravity CLI、Cursor 和 VS Code。
 
 ## 🛠️ 设计说明
 
