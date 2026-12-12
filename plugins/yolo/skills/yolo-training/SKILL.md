@@ -11,13 +11,13 @@ description: >
 Use [Platform cloud training](https://docs.ultralytics.com/platform/train/cloud-training) when you want to start in a few clicks without configuring a local GPU:
 
 1. Click **New Model** on a project or dataset page you can edit; a dataset page preselects that dataset (clone another workspace's public dataset first).
-2. Select a compatible pretrained model, ready dataset, GPU, epochs, image size, and batch size.
+2. Choose a [private project](https://docs.ultralytics.com/platform/train/models#visibility-settings) for restricted weights. Models inherit project visibility even when the dataset is private. Select a compatible pretrained model, ready dataset, GPU, epochs, image size, and batch size.
 3. Click **Start Training** and watch live charts, console logs, and system metrics.
 4. Open the completed model to inspect validation plots and use its **Predict**, **Export**, or **Deploy** tab. Platform preserves `best.pt` automatically.
 
 Cloud jobs require at least one train image, one val/test image, and one labeled image. Use local/Colab training when you already have compute or need more control, while keeping Platform datasets and experiment tracking:
 
-Sign in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys) first, then:
+If remote training creates a project, it uses the workspace's [default project visibility](https://docs.ultralytics.com/platform/account/settings#default-visibility). Sign in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys) before running this example.
 
 ```bash
 yolo train model=yolo26n.pt data=ul://dataset-owner/datasets/dataset-slug \
