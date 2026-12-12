@@ -1,6 +1,6 @@
-# Base training argument reference (default.yaml, v8.4.218)
+# Base training argument reference (default.yaml, v8.4.235)
 
-`yolo cfg` prints the installed base schema and defaults. Effective values can also come from a task trainer, loaded checkpoint, or explicit argument; inspect the run's `args.yaml`. Names are identical in CLI and Python.
+`yolo cfg` prints the installed base schema and defaults. Check the run’s `args.yaml` for [training settings](https://docs.ultralytics.com/usage/cfg#train-settings) supplied by a task trainer, loaded checkpoint, or explicit argument. Names are identical in CLI and Python.
 
 ## Train settings
 
@@ -25,7 +25,7 @@
 | `single_cls`                    | False           | treat all classes as one                                                                             |
 | `rect`                          | False           | rectangular batching                                                                                 |
 | `cos_lr`                        | False           | cosine LR schedule                                                                                   |
-| `close_mosaic`                  | 10              | disable mosaic for final N epochs                                                                    |
+| `close_mosaic`                  | 10              | disable mosaic, MixUp, CutMix, and Copy-Paste for the final N epochs                                 |
 | `resume`                        | False           | resume from last.pt                                                                                  |
 | `amp`                           | True            | True/`"fp16"`, `"bf16"` on supported CUDA devices, or False/`"fp32"`                                 |
 | `quantize`                      | None            | `8`/`"int8"` = INT8 quantization-aware training (QAT) for onnx/engine export; keep `compile=False`   |
@@ -43,19 +43,19 @@
 
 ## Hyperparameters (LR, loss weights)
 
-| Arg                                                    | Default          | Meaning                                                                   |
-| ------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------- |
-| `lr0` / `lrf`                                          | 0.01 / 0.01      | initial LR (ignored by `optimizer=auto`) / final LR = lr0×lrf             |
-| `momentum`                                             | 0.937            | SGD momentum / Adam beta1 (ignored by `optimizer=auto`)                   |
-| `weight_decay`                                         | 0.0005           |                                                                           |
-| `warmup_epochs` / `warmup_momentum` / `warmup_bias_lr` | 3.0 / 0.8 / 0.1  | `warmup_bias_lr` becomes 0 under `optimizer=auto`                         |
-| `box` / `cls` / `dfl`                                  | 7.5 / 0.5 / 1.5  | box/class/distance loss; `dfl` is L1 on DFL-free YOLO26                   |
-| `cls_pw`                                               | 0.0              | class-weights power for class imbalance (0=off, 1=full inverse-frequency) |
-| `pose` / `kobj` / `rle`                                | 12.0 / 1.0 / 1.0 | pose loss weights                                                         |
-| `angle`                                                | 1.0              | OBB angle loss                                                            |
-| `dlog` / `dgrad` / `dlam`                              | 1.0 / 0.5 / 1.0  | depth loss weights                                                        |
-| `distill_model` / `dis`                                | None / 6.0       | knowledge-distillation teacher + weight                                   |
-| `nbs`                                                  | 64               | nominal batch size; accumulates max(round(nbs / batch), 1) batches        |
+| Arg                                                    | Default          | Meaning                                                                                            |
+| ------------------------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------- |
+| `lr0` / `lrf`                                          | 0.01 / 0.01      | initial LR (ignored by `optimizer=auto`) / final LR = lr0×lrf                                      |
+| `momentum`                                             | 0.937            | SGD or MuSGD momentum / Adam beta1. Auto starts at 0.9 and can change MuSGD momentum during warmup |
+| `weight_decay`                                         | 0.0005           |                                                                                                    |
+| `warmup_epochs` / `warmup_momentum` / `warmup_bias_lr` | 3.0 / 0.8 / 0.1  | `warmup_bias_lr` becomes 0 under `optimizer=auto`                                                  |
+| `box` / `cls` / `dfl`                                  | 7.5 / 0.5 / 1.5  | box/class/distance loss; `dfl` is L1 on DFL-free YOLO26                                            |
+| `cls_pw`                                               | 0.0              | class-weights power for class imbalance (0=off, 1=full inverse-frequency)                          |
+| `pose` / `kobj` / `rle`                                | 12.0 / 1.0 / 1.0 | pose loss weights                                                                                  |
+| `angle`                                                | 1.0              | OBB angle loss                                                                                     |
+| `dlog` / `dgrad` / `dlam`                              | 1.0 / 0.5 / 1.0  | depth loss weight, gradient loss weight, and SILog scale invariance                                |
+| `distill_model` / `dis`                                | None / 6.0       | knowledge-distillation teacher + weight                                                            |
+| `nbs`                                                  | 64               | nominal batch size; accumulates max(round(nbs / batch), 1) batches                                 |
 
 ## Augmentation
 

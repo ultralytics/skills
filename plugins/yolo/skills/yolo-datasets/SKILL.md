@@ -139,6 +139,6 @@ Known-good tiny datasets for pipeline smoke tests: `coco8.yaml`, `coco8-seg.yaml
 
 ## Related pages
 
-- `label-formats.md` — exact per-task label line formats + symptom→cause table. Read when writing labels, converting formats, or any label-related error.
+- [`label-formats.md`](label-formats.md) — exact per-task label line formats + symptom→cause table. Read when writing labels, converting formats, or any label-related error.
 
 If the installed version rejects an argument or format here, trust its error message and `yolo checks` over this file.

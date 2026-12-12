@@ -108,6 +108,6 @@ Anti-patterns: `pretrained=False` "to train properly" (needs ~100× more data); 
 
 ## Related pages
 
-- `training-args.md` — full train/augmentation/loss-weight argument tables. Read before setting any argument not in the table above.
+- [`training-args.md`](training-args.md) — full train/augmentation/loss-weight argument tables. Read before setting any argument not in the table above.
 
 If the installed version rejects an argument (`yolo checks` shows the version), trust the error text and `yolo cfg` over this file.
