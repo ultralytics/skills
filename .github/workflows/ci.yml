@@ -69,6 +69,8 @@ jobs:
                   errors.append(f"{d.name}: description empty or >1024 chars ({len(desc)})")
               if lines > 500:
                   errors.append(f"{d.name}: SKILL.md is {lines} lines (max 500)")
+              if len(text[m.end():].strip().encode()) > 24000:
+                  errors.append(f"{d.name}: Antigravity CLI loads only the first 24000 bytes of the SKILL.md body")
 
               metadata = d / "agents" / "openai.yaml"
               if not metadata.is_file():
