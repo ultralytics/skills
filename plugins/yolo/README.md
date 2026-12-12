@@ -8,8 +8,6 @@ Install in Claude Code:
 claude plugin install ultralytics-yolo@anthropic-plugin-directory
 ```
 
-To let an assistant act in your Ultralytics account without an API key, add the separate [Ultralytics](https://docs.ultralytics.com/platform/mcp) MCP server.
-
 ## What it runs, sends, and fetches
 
 The plugin ships only Markdown and YAML instructions, with no hooks, MCP servers, or scripts, so nothing runs when it loads. Following the skills, your agent runs the `yolo` and `ul` CLIs or the `ultralytics` Python package in your own environment. Those commands can:
