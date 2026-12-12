@@ -126,7 +126,6 @@ For consecutive frames from your own capture loop, use `model.track(frame, persi
 
 ```python
 import cv2
-
 from ultralytics import YOLO
 from ultralytics.utils.checks import check_file
 
