@@ -109,17 +109,17 @@ Use `.plot()`, `.show()`, `.save()`, `.save_txt()`, `.save_crop()`, and `.summar
 from ultralytics import YOLO
 
 model = YOLO("yolo26n.pt")
-for r in model.track("https://ultralytics.com/assets/solutions_ci_demo.mp4", stream=True):
+for r in model.track("https://ultralytics.com/assets/solutions_ci_demo.mp4", stream=True, verbose=False):
     tracks = r.obb if r.obb is not None else r.boxes
     if tracks.id is not None:
         print(tracks.id.int().tolist())
 ```
 
-For consecutive frames from your own capture loop, use `model.track(frame, persist=True)[0]` to keep IDs across calls.
+For consecutive frames from your own capture loop, use `model.track(frame, persist=True)[0]` to keep IDs across calls. Without `persist=True`, separate calls can reset the tracker.
 
-- Select one of seven trackers with `tracker=`. **`ultralytics-tracker.yaml`** is the default since v8.4.231. It uses motion and native appearance features on compatible PyTorch models. For supported exports, set [`embed=1`](https://docs.ultralytics.com/modes/export#feature-map-outputs) during export to retain appearance matching.
+- Select one of [seven trackers](https://docs.ultralytics.com/modes/track#supported-trackers) with `tracker=`. **`ultralytics-tracker.yaml`** is the default since v8.4.231. It uses motion and native appearance features on compatible PyTorch models. For supported exports, set [`embed=1`](https://docs.ultralytics.com/modes/export#feature-map-outputs) during export to retain appearance matching.
 - Use `bytetrack.yaml` for a motion-only baseline. `botsort.yaml`, `tracktrack.yaml`, and `deepocsort.yaml` support optional ReID (`with_reid: True`) and camera-motion compensation (`gmc_method`). Other choices are `ocsort.yaml` and `fasttrack.yaml`.
-- Copy the selected YAML from `ultralytics/cfg/trackers/` and pass its path to `tracker=`. Tune `max_age` in seconds for Ultralytics Tracker or `track_buffer` in frames for ByteTrack.
+- Copy the selected YAML from `ultralytics/cfg/trackers/` and pass its path to `tracker=`. Tune `max_age` in seconds for Ultralytics Tracker or `track_buffer` in frames for ByteTrack. In ByteTrack, `track_high_thresh` sets the minimum score for first-stage matching.
 - Tracking accepts all predict args but defaults to `conf=0.1` so trackers see low-confidence boxes. Track IDs can be `None` until the tracker assigns them.
 
 ## Annotated-video writing pattern
@@ -137,7 +137,7 @@ while True:
     ok, frame = cap.read()
     if not ok:
         break
-    r = model.track(frame, persist=True)[0]
+    r = model.track(frame, persist=True, verbose=False)[0]
     out.write(r.plot())  # annotated BGR frame
 cap.release()
 out.release()
