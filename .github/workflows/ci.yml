@@ -102,15 +102,21 @@ jobs:
           if len(codex.get("interface", {}).get("shortDescription", "")) > 30:
               errors.append("Codex shortDescription must be at most 30 characters")
 
-          claude_plugins = manifests[".claude-plugin/marketplace.json"].get("plugins", [])
-          codex_plugins = manifests[".agents/plugins/marketplace.json"].get("plugins", [])
-          if len(claude_plugins) != 1 or claude_plugins[0].get("name") != codex.get("name"):
-              errors.append("Claude marketplace must expose the packaged plugin")
-          if len(codex_plugins) != 1 or codex_plugins[0].get("name") != codex.get("name"):
-              errors.append("Codex marketplace must expose the packaged plugin")
-          sources = [p.get("source") for p in claude_plugins] + [p.get("source", {}).get("path") for p in codex_plugins]
-          if any(source != f"./{PLUGIN}" for source in sources):
-              errors.append(f"marketplace sources must point to ./{PLUGIN}")
+          # Both CLIs install yolo@ultralytics.
+          if codex.get("name") != "yolo":
+              errors.append("plugin name must be 'yolo'")
+          for path, source in (
+              (".claude-plugin/marketplace.json", f"./{PLUGIN}"),
+              (".agents/plugins/marketplace.json", {"source": "local", "path": f"./{PLUGIN}"}),
+          ):
+              marketplace = manifests[path]
+              if marketplace.get("name") != "ultralytics":
+                  errors.append(f"{path}: marketplace name must be 'ultralytics'")
+              plugins = marketplace.get("plugins", [])
+              if len(plugins) != 1 or plugins[0].get("name") != "yolo":
+                  errors.append(f"{path}: expected one yolo plugin")
+              elif plugins[0].get("source") != source:
+                  errors.append(f"{path}: expected local plugin at ./{PLUGIN}")
 
           if errors:
               print("\n".join(f"ERROR: {e}" for e in errors))
