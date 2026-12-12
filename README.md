@@ -4,7 +4,7 @@
 
 # 🧠 Ultralytics Agent Skills
 
-Agent skills for [Ultralytics Platform](https://platform.ultralytics.com), the [`ultralytics`](https://github.com/ultralytics/ultralytics) Python package, and the `yolo` CLI. They teach AI coding agents (Claude Code, Codex, Cursor, and any agent that reads the [Agent Skills format](https://agentskills.io)) the full computer-vision lifecycle: data/annotation → training → tuning → inference/tracking → export/deployment.
+Agent skills for [Ultralytics Platform](https://platform.ultralytics.com), the [`ultralytics`](https://github.com/ultralytics/ultralytics) Python package, and the `yolo` CLI. They teach AI coding agents (Claude Code, Codex, Antigravity CLI, Cursor, and any agent that reads the [Agent Skills format](https://agentskills.io)) the full computer-vision lifecycle: data/annotation → training → tuning → inference/tracking → export/deployment.
 
 [![CI](https://github.com/ultralytics/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/ultralytics/skills/actions/workflows/ci.yml) [![Ultralytics Actions](https://github.com/ultralytics/skills/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/skills/actions/workflows/format.yml)
 
@@ -106,7 +106,15 @@ Restart Codex after edits. To pull new versions of the GitHub source, run `codex
 
 </details>
 
-### Other agents (Cursor, Antigravity CLI, ...)
+### Antigravity CLI
+
+```bash
+agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/yolo
+```
+
+To update, run the same command again; it replaces the installed copy.
+
+### Other agents (Cursor, ...)
 
 Copy (or symlink) the folders under `plugins/yolo/skills/` into your agent's skills directory, or follow the [installation guide](https://docs.ultralytics.com/integrations/agent-skills#installation).
 
@@ -119,6 +127,7 @@ Server URL: `https://platform.ultralytics.com/mcp`
 ```bash
 claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
 codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+agy mcp add ultralytics https://platform.ultralytics.com/mcp                     # Antigravity CLI
 ```
 
 Claude and ChatGPT list the skills and the MCP server as two separate entries. Add either one, or both:
@@ -128,7 +137,7 @@ Claude and ChatGPT list the skills and the MCP server as two separate entries. A
 | **Ultralytics YOLO** | The skills in this repository: guidance for YOLO code, the `yolo` CLI, and Platform workflows | None to install; `platform-cli` needs an API key | [Plugin directory](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) | [Plugin directory](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)         |
 | **Ultralytics**      | The MCP server: tools that act in your Ultralytics account                                    | Sign in with Ultralytics                         | [Connectors directory](https://claude.ai/directory/ultralytics)                                                                            | [Plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) |
 
-The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, Cursor, VS Code, and Antigravity CLI.
+The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, including Antigravity CLI, Cursor, and VS Code.
 
 ## 🛠️ Design notes
 
