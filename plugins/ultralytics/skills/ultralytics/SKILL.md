@@ -27,6 +27,6 @@ The Ultralytics tools are the [Ultralytics API](https://docs.ultralytics.com/pla
 ## Working method
 
 1. Resolve the target from exact identifiers, or list and pick one unambiguous match.
-2. Read current state when it affects the change. Before importing or training, check dataset and project visibility separately. [Workspace defaults](https://docs.ultralytics.com/platform/account/settings#default-visibility) can be public. Models inherit project visibility. If a destination would expose private data or weights, pause and offer a private destination.
+2. Read current state when it affects the change. Verify a private dataset with `datasets_retrieve` before ingesting sensitive data. For restricted weights, verify a private project with `projects_retrieve` before training. Models inherit project visibility. Roboflow, Label Studio, and CVAT imports create datasets with the [workspace default](https://docs.ultralytics.com/platform/account/settings#default-visibility). For sensitive imports, have the user verify **Private** under **Settings > Profile** in the importing workspace first.
 3. Make the smallest requested change, then verify it from the response or by retrieving again.
 4. Report what changed, the current status, and any warning the tool returned. Do not report an action as done unless a tool response shows it.

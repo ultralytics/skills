@@ -12,6 +12,8 @@ Run the same lifecycle on three complementary surfaces:
 - **`ultralytics` package / `yolo` CLI** — use local or remote compute, scripts, notebooks, custom pipelines, and exported artifacts directly.
 - **`ul` CLI** (Python 3.11+, installed by `ultralytics` or `ultralytics-platform`) — script the Platform API itself: `ul cloud <resource> <operation> key=value` lists, creates, clones, trains, exports, and deploys Platform resources from a terminal (see `platform-cli`).
 
+Before uploading or training on Platform, check the target workspace and [visibility defaults](https://docs.ultralytics.com/platform/account/settings#default-visibility). Use a private dataset for sensitive images and a private project for restricted weights.
+
 `ul cloud train`, `ul cloud predict`, and `ul cloud export` upload local inputs as needed and run on Platform. Training returns after submission; add `watch` to follow and download results. `ul cloud download` uses the printed model URI and waits if needed; Ctrl-C stops waiting without canceling training. All four shortcuts need `ultralytics` installed; the `ul cloud <resource> <operation>` commands do not.
 
 ```bash
@@ -53,7 +55,7 @@ yolo export model=best.pt format=onnx                        # exported model lo
 
 ## Whole lifecycle in Platform
 
-1. Open [Platform](https://platform.ultralytics.com) and choose the data region during onboarding. Check the target workspace's [visibility defaults](https://docs.ultralytics.com/platform/account/settings#default-visibility). Use a private dataset for sensitive images and a private project for restricted model weights.
+1. Open [Platform](https://platform.ultralytics.com) and choose the data region during onboarding.
 2. Clone a public dataset from **Explore**, or create one under **Annotate** and upload images, videos, an archive, or NDJSON.
 3. Label in the fullscreen editor; use SAM or a compatible YOLO model in **Smart** mode where available. On detect datasets with 1–200 classes, Ultralytics VLM1 labels one image (**Smart**) or the whole dataset (**Batch Annotation**) from the class names alone.
 4. Create a project, click **New Model**, select the dataset, pretrained model, GPU, and epochs, then monitor the run.

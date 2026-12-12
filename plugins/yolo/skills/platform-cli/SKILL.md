@@ -85,7 +85,8 @@ Operation help already says what each command does. These are the side effects a
 
 ### Visibility
 
-- Creation may default to public and clones may keep the source's visibility, so set `visibility=` explicitly. Public projects expose their models. Public visibility is not collaborator edit access.
+- Creation may default to public and clones may keep the source's visibility, so set `visibility=` explicitly where supported. Public projects expose their models. Public visibility is not collaborator edit access.
+- Roboflow, Label Studio, and CVAT imports use the API key's workspace and its [default dataset visibility](https://docs.ultralytics.com/platform/account/settings#default-visibility). Before importing sensitive data, have the user verify **Private** in that workspace under **Settings > Profile**.
 
 ### Update
 

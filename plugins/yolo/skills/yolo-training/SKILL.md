@@ -17,7 +17,7 @@ Use [Platform cloud training](https://docs.ultralytics.com/platform/train/cloud-
 
 Cloud jobs require at least one train image, one val/test image, and one labeled image. Use local/Colab training when you already have compute or need more control, while keeping Platform datasets and experiment tracking:
 
-If remote training creates a project, it uses the workspace's [default project visibility](https://docs.ultralytics.com/platform/account/settings#default-visibility). Sign in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys) before running this example.
+For restricted weights, point `project=` at a verified private project. New projects created by remote training use the workspace's [default project visibility](https://docs.ultralytics.com/platform/account/settings#default-visibility). Sign in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys) before running this example.
 
 ```bash
 yolo train model=yolo26n.pt data=ul://dataset-owner/datasets/dataset-slug \
