@@ -125,9 +125,9 @@ The skills teach an agent how to use Ultralytics. The [Ultralytics MCP server](h
 Server URL: `https://platform.ultralytics.com/mcp`
 
 ```bash
-claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp       # Claude Code
-codex mcp add ultralytics --url https://platform.ultralytics.com/mcp                   # Codex
-agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/ultralytics # Antigravity CLI
+claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
+codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+agy mcp add ultralytics https://platform.ultralytics.com/mcp                     # Antigravity CLI
 ```
 
 Install the skills and the MCP server separately or together.
@@ -135,7 +135,7 @@ Install the skills and the MCP server separately or together.
 | Listing              | What it does                                                                                  | Account                                          | Claude                                                                                                                                     | ChatGPT                                                                                          | Antigravity          |
 | -------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | -------------------- |
 | **Ultralytics YOLO** | The skills in this repository: guidance for YOLO code, the `yolo` CLI, and Platform workflows | None to install; `platform-cli` needs an API key | [Plugin directory](https://claude.ai/customize/plugins/id/3966d8c7-1a2b-4b66-84ea-b278977cbfe6%40anthropic-plugin-directory?via=directory) | [Plugin directory](https://chatgpt.com/plugins/plugins_6ac51f0691748191b2d31e8c84d99c62)         | Submitted for review |
-| **Ultralytics**      | The MCP server: tools that act in your Ultralytics account                                    | Sign in with Ultralytics                         | [Connectors directory](https://claude.ai/directory/ultralytics)                                                                            | [Plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) | Submitted for review |
+| **Ultralytics**      | The MCP server: tools that act in your Ultralytics account                                    | Sign in with Ultralytics                         | [Connectors directory](https://claude.ai/directory/ultralytics)                                                                            | [Plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b161c4bb8888191b55172570e3b5203) | —                    |
 
 The [setup guide](https://docs.ultralytics.com/platform/mcp#connect) has the steps for each app, including Antigravity CLI, Cursor, and VS Code.
 
