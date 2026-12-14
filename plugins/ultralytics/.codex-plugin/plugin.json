@@ -22,7 +22,7 @@
     "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./mcp.json",
+  "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "Ultralytics",
     "shortDescription": "Train YOLO, detect with VLM",

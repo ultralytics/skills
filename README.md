@@ -127,7 +127,7 @@ Server URL: `https://platform.ultralytics.com/mcp`
 ```bash
 claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
 codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
-agy mcp add ultralytics https://platform.ultralytics.com/mcp                     # Antigravity CLI
+agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/ultralytics # Antigravity CLI
 ```
 
 Claude and ChatGPT list the skills and the MCP server as two separate entries. Add either one, or both:
