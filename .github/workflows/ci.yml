@@ -31,6 +31,7 @@ jobs:
 
           PLUGIN = "plugins/yolo"  # the shipped plugin folder; marketplaces stay at the repo root
           MANIFESTS = [
+              f"{PLUGIN}/.antigravity-plugin/plugin.json",
               f"{PLUGIN}/.claude-plugin/plugin.json",
               ".claude-plugin/marketplace.json",
               f"{PLUGIN}/.codex-plugin/plugin.json",
@@ -91,6 +92,10 @@ jobs:
 
           claude = manifests[f"{PLUGIN}/.claude-plugin/plugin.json"]
           codex = manifests[f"{PLUGIN}/.codex-plugin/plugin.json"]
+          antigravity = manifests[f"{PLUGIN}/.antigravity-plugin/plugin.json"]
+          for key in ("name", "version"):
+              if antigravity.get(key) != codex.get(key):
+                  errors.append(f"Antigravity and Codex manifests disagree on {key}")
           for key in ("name", "version", "description", "skills"):
               if claude.get(key) != codex.get(key):
                   errors.append(f"plugin manifests disagree on {key}: {claude.get(key)!r} != {codex.get(key)!r}")

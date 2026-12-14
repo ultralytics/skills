@@ -125,9 +125,9 @@ agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/yolo
 服务器 URL：`https://platform.ultralytics.com/mcp`
 
 ```bash
-claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
-codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
-agy mcp add ultralytics https://platform.ultralytics.com/mcp                     # Antigravity CLI
+claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp       # Claude Code
+codex mcp add ultralytics --url https://platform.ultralytics.com/mcp                   # Codex
+agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/ultralytics # Antigravity CLI
 ```
 
 Claude 和 ChatGPT 将技能与 MCP 服务器列为两个独立的条目，可以添加其中一个，也可以两个都添加：

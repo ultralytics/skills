@@ -39,8 +39,8 @@ The first runs the CI `Lint` validator (format, metadata, and manifests only, ne
 
 - Skills → `plugins/yolo/skills/<name>/` (`SKILL.md`, `agents/openai.yaml`, flat companion `.md` catalogs). Every directory there is treated as a skill.
 - Manifests → `plugins/yolo/.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` must agree on `name`, `version`, `description`, `skills`; root marketplaces `.claude-plugin/` and `.agents/plugins/` point at `./plugins/yolo`.
-- Releasing → bump `version` in both `plugins/yolo` manifests; on merge `publish.yml` tags `vX.Y.Z` and releases with the Codex ZIP and an SBOM. Antigravity CLI installs from `main` without a release.
-- `plugins/ultralytics/` → separate OpenAI-only connector plugin for the MCP server (`mcp.json`, one skill, review test cases in `.codex-plugin/plugin.json`), zipped and uploaded by hand at https://platform.openai.com/plugins; CI neither lints nor releases it.
+- Releasing → bump `version` in all three `plugins/yolo` manifests; on merge `publish.yml` tags `vX.Y.Z` and releases with the Codex ZIP and an SBOM. Antigravity CLI installs from `main` without a release.
+- `plugins/ultralytics/` → separate connector plugin with one skill and the same MCP endpoint in `.codex-plugin/mcp.json` (OpenAI) and `mcp_config.json` (Antigravity). Keep OpenAI review cases in `.codex-plugin/plugin.json` and upload the OpenAI ZIP manually at https://platform.openai.com/plugins.
 - Adding or renaming a skill → also update the skill tables in both READMEs, the routing table in `plugins/yolo/skills/yolo/SKILL.md`, and the Skill dropdowns in `.github/ISSUE_TEMPLATE/`.
 
 ## Conventions

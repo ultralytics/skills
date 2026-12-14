@@ -1,0 +1,19 @@
+{
+  "name": "ultralytics",
+  "displayName": "Ultralytics Platform",
+  "description": "Connect your Ultralytics account to explore datasets, compare training runs, train YOLO models on cloud GPUs, and deploy models.",
+  "version": "0.1.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List my Ultralytics projects and the best model in each",
+    "Show the class balance of my newest Ultralytics dataset",
+    "Detect people and buses in https://ultralytics.com/images/bus.jpg"
+  ],
+  "author": {
+    "name": "Ultralytics",
+    "url": "https://www.ultralytics.com"
+  },
+  "homepage": "https://docs.ultralytics.com/platform/mcp",
+  "repository": "https://github.com/ultralytics/skills",
+  "license": "AGPL-3.0"
+}
