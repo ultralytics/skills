@@ -125,8 +125,8 @@ agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/yolo
 服务器 URL：`https://platform.ultralytics.com/mcp`
 
 ```bash
-claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp # Claude Code
-codex mcp add ultralytics --url https://platform.ultralytics.com/mcp             # Codex
+claude mcp add --transport http ultralytics https://platform.ultralytics.com/mcp       # Claude Code
+codex mcp add ultralytics --url https://platform.ultralytics.com/mcp                   # Codex
 agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/ultralytics # Antigravity CLI
 ```
 
