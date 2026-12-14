@@ -1,7 +1,0 @@
-{
-  "mcpServers": {
-    "ultralytics": {
-      "serverUrl": "https://platform.ultralytics.com/mcp"
-    }
-  }
-}
