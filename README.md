@@ -120,7 +120,7 @@ Copy (or symlink) the folders under `plugins/yolo/skills/` into your agent's ski
 
 ## 🔌 MCP server
 
-The skills teach an agent how to use Ultralytics. The [Ultralytics MCP server](https://docs.ultralytics.com/platform/mcp) lets it act in your Ultralytics account: inspect projects, models, and datasets, import and label data, train, export, and deploy. It has one tool for each REST API operation. You sign in with your Ultralytics account and choose what the agent may do, so there is no API key to create.
+The skills teach an agent how to use Ultralytics. The [Ultralytics MCP server](https://docs.ultralytics.com/platform/mcp) lets it act in your Ultralytics account: inspect projects, models, and datasets, import and label data, train, export, and deploy. It omits secret fields and excludes REST API operations that require them. You sign in with your Ultralytics account and choose what the agent may do, so there is no API key to create.
 
 Server URL: `https://platform.ultralytics.com/mcp`
 
