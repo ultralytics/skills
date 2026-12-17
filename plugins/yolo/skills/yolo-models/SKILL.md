@@ -18,13 +18,15 @@ Use a Platform model page to inspect metrics, test it in **Predict**, export it,
 
 `yolo26` + `n/s/m/l/x` + task suffix → `yolo26s-seg.pt`
 
-| Size | COCO mAP<sub>50-95</sub> | Params | T4 TensorRT | Pick for                                   |
-| ---- | ------------------------ | ------ | ----------- | ------------------------------------------ |
-| n    | 40.9                     | 2.4M   | ~1.7 ms     | edge/mobile, CPU realtime, first prototype |
-| s    | 48.6                     | 9.5M   | ~2.5 ms     | balanced default for most projects         |
-| m    | 53.1                     | 20.4M  | ~4.7 ms     | GPU server, accuracy matters               |
-| l    | 55.0                     | 24.8M  | ~6.2 ms     | accuracy-critical, ample GPU               |
-| x    | 57.5                     | 55.7M  | ~11.8 ms    | max accuracy, offline/batch                |
+Detection latency at 640 px, batch 1, TensorRT 11.5 FP16, excluding external NMS.
+
+| Size | COCO mAP<sub>50-95</sub> | Params | RTX PRO 6000 (ms) | Pick for                                   |
+| ---- | ------------------------ | ------ | ----------------- | ------------------------------------------ |
+| n    | 40.9                     | 2.4M   | 0.447             | edge/mobile, CPU realtime, first prototype |
+| s    | 48.6                     | 9.5M   | 0.592             | balanced default for most projects         |
+| m    | 53.1                     | 20.4M  | 0.924             | GPU server, accuracy matters               |
+| l    | 55.0                     | 24.8M  | 1.251             | accuracy-critical, ample GPU               |
+| x    | 57.5                     | 55.7M  | 1.859             | max accuracy, offline/batch                |
 
 Strategy: prototype on `n` to validate the pipeline cheaply, then scale up until accuracy stops paying for the latency. A bigger model never fixes bad labels.
 
