@@ -120,7 +120,7 @@ agy plugin install https://github.com/ultralytics/skills/tree/main/plugins/yolo
 
 ## 🔌 MCP 服务器
 
-技能教会智能体如何使用 Ultralytics；[Ultralytics MCP 服务器](https://docs.ultralytics.com/platform/mcp)则让它在您的 Ultralytics 账户中执行操作：查看项目、模型和数据集，导入和标注数据，训练、导出和部署。每个 REST API 操作对应一个工具。您使用 Ultralytics 账户登录并选择智能体可以执行的操作，无需创建 API 密钥。
+技能教会智能体如何使用 Ultralytics；[Ultralytics MCP 服务器](https://docs.ultralytics.com/platform/mcp)则让它在您的 Ultralytics 账户中执行操作：查看项目、模型和数据集，导入和标注数据，训练、导出和部署。服务器会省略敏感凭据字段，并排除必须提供这些凭据的 REST API 操作。您使用 Ultralytics 账户登录并选择智能体可以执行的操作，无需创建 API 密钥。
 
 服务器 URL：`https://platform.ultralytics.com/mcp`
 
