@@ -2,7 +2,7 @@
   "name": "yolo",
   "displayName": "Ultralytics YOLO",
   "description": "Choose a YOLO model, prepare datasets, train and evaluate models, run inference, and export for deployment with Python or the Ultralytics CLI.",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Run yolo26n.pt on bus.jpg and show me what it detects",
