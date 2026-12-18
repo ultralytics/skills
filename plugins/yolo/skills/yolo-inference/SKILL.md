@@ -62,7 +62,7 @@ Accepted directly: image/video path, directory, glob, URL, webcam index (`0`), R
 | `nms`          | None    | default: one-to-many head + NMS; `False`: faster NMS-free YOLO26 head; `True`: embed NMS on export. Exports keep that choice |
 | `imgsz`        | model   | inherited from the checkpoint; set explicitly for a different shape (static exports always run at their export size)         |
 | `classes`      | None    | keep only these ids, e.g. `classes=[0]`                                                                                      |
-| `max_det`      | 1000    | 300 before 8.4.228, and still 300 in `val` and `train`                                                                       |
+| `max_det`      | 1000    | 8.4.246+ honors higher PyTorch checkpoint limits. Before 8.4.228, and in `val` and `train`, the default is 300               |
 | `quantize`     | None    | `16` selects FP16 compute for PyTorch/TorchScript off CPU; artifact/runtime precision otherwise applies; see caveat below    |
 | `batch`        | 1       | >1 speeds up folders/videos with `stream=True`                                                                               |
 | `retina_masks` | True    | `masks.data` at the original image size; `False`, the default before 8.4.228, returns the inference size                     |
@@ -162,7 +162,7 @@ out.release()
 | RAM climbs on video                | missing `stream=True`                                                                                                                         |
 | `boxes.id is None` crash           | guard for None; `persist=True` in manual loops                                                                                                |
 | Duplicate boxes                    | lower `iou`; drop `nms=False` (its NMS-free head ignores `iou`; re-export such artifacts); add `agnostic_nms=True` for cross-class duplicates |
-| Caps at 1000 objects               | raise `max_det`                                                                                                                               |
+| Detections hit the limit           | raise `max_det`                                                                                                                               |
 | Slow first inference               | warmup — benchmark from the second call                                                                                                       |
 
 ## Related pages
