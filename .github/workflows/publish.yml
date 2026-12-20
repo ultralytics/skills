@@ -29,13 +29,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v$(jq -r .version plugins/yolo/.claude-plugin/plugin.json)"
+          TAG="v$(jq -er .version plugins/yolo/.claude-plugin/plugin.json)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if err=$(gh release view "$TAG" 2>&1 >/dev/null); then
             echo "release=false" >> "$GITHUB_OUTPUT"
-          else
+          elif [[ "$err" == *"release not found"* ]]; then
             echo "release=true" >> "$GITHUB_OUTPUT"
             echo "$TAG has no release yet, ready to tag and release ✅."
+          else
+            echo "$err" >&2 && exit 1
           fi
 
       - uses: ultralytics/actions/setup-uv@main
