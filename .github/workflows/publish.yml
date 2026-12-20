@@ -28,16 +28,18 @@ jobs:
         id: version
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           TAG="v$(jq -er .version plugins/yolo/.claude-plugin/plugin.json)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if err=$(gh release view "$TAG" 2>&1 >/dev/null); then
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GH_REPO/releases/tags/$TAG")
+          if [ "$status" = "200" ]; then
             echo "release=false" >> "$GITHUB_OUTPUT"
-          elif [[ "$err" == *"release not found"* ]]; then
+          elif [ "$status" = "404" ]; then
             echo "release=true" >> "$GITHUB_OUTPUT"
             echo "$TAG has no release yet, ready to tag and release ✅."
           else
-            echo "$err" >&2 && exit 1
+            echo "Release check failed with HTTP $status" >&2 && exit 1
           fi
 
       - uses: ultralytics/actions/setup-uv@main
