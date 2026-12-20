@@ -32,19 +32,12 @@ jobs:
         run: |
           TAG="v$(jq -er .version plugins/yolo/.claude-plugin/plugin.json)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GH_REPO/releases/tags/$TAG")
-          if [ "$status" = "200" ]; then
+          releases=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if printf '%s\n' "$releases" | grep -Fxq "$TAG"; then
             echo "release=false" >> "$GITHUB_OUTPUT"
-          elif [ "$status" = "404" ]; then
-            releases=$(gh api "repos/$GH_REPO/releases?per_page=30" --jq '.[].tag_name')
-            if printf '%s\n' "$releases" | grep -Fxq "$TAG"; then
-              echo "release=false" >> "$GITHUB_OUTPUT"
-            else
-              echo "release=true" >> "$GITHUB_OUTPUT"
-              echo "$TAG has no release yet, ready to tag and release ✅."
-            fi
           else
-            echo "Release check failed with HTTP $status" >&2 && exit 1
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "$TAG has no release yet, ready to tag and release ✅."
           fi
 
       - uses: ultralytics/actions/setup-uv@main
