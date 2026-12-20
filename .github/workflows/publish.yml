@@ -28,10 +28,12 @@ jobs:
         id: version
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          TAG="v$(jq -r .version plugins/yolo/.claude-plugin/plugin.json)"
+          TAG="v$(jq -er '.version | select(type == "string" and length > 0)' plugins/yolo/.claude-plugin/plugin.json)"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          releases=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if printf '%s\n' "$releases" | grep -Fxq "$TAG"; then
             echo "release=false" >> "$GITHUB_OUTPUT"
           else
             echo "release=true" >> "$GITHUB_OUTPUT"
