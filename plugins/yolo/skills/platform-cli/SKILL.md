@@ -18,7 +18,7 @@ ul cloud --help                # every resource and operation
 ul cloud training start --help # one operation's arguments, types, and choices
 ```
 
-If macOS resolves `ul` to `/usr/bin/ul`, activate the environment containing `ultralytics-platform` or replace `ul` with `python -m ultralytics_platform.cli`.
+If `ul` is not recognized (common on Windows) or macOS resolves it to `/usr/bin/ul`, activate the environment containing `ultralytics-platform` or replace only the word `ul` with `python -m ultralytics_platform.cli`, keeping the rest: `python -m ultralytics_platform.cli cloud download data=ul://OWNER/datasets/DATASET`.
 
 Use `--help` and explain commands without signing in. Check the active account before accessing Platform data. When the execution environment supplies credentials, use them as they are; otherwise the user signs in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys). Never ask for, print, or pass a key yourself.
 
