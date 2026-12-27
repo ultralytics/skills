@@ -18,7 +18,7 @@ ul cloud --help                # every resource and operation
 ul cloud training start --help # one operation's arguments, types, and choices
 ```
 
-If `ul` is not recognized (common on Windows) or macOS resolves it to `/usr/bin/ul`, activate the environment containing `ultralytics-platform` or replace only the word `ul` with `python -m ultralytics_platform.cli`, keeping the rest: `python -m ultralytics_platform.cli cloud download data=ul://OWNER/datasets/DATASET`.
+If `ul` is not recognized (common on Windows) or macOS resolves it to `/usr/bin/ul`, activate the environment containing `ultralytics-platform` or replace only the word `ul` with `python -m ultralytics_platform.cli`, keeping the rest: `python -m ultralytics_platform.cli cloud download data=ul://OWNER/datasets/DATASET`. On Windows, `py -0p` lists the installed Python versions, and `py -3.12 -m` in place of `python -m` picks one. `python -m ultralytics` doesn't run `ul` commands.
 
 Use `--help` and explain commands without signing in. Check the active account before accessing Platform data. When the execution environment supplies credentials, use them as they are; otherwise the user signs in with a Platform [API key](https://docs.ultralytics.com/platform/account/api-keys). Never ask for, print, or pass a key yourself.
 
@@ -119,7 +119,7 @@ Operation help already says what each command does. These are the side effects a
 ### Classes, splits, task
 
 - `class_names` replaces names by index; keep the order for a rename. Merging or deleting classes remaps or removes labels and shifts IDs. `datasets delete-classes dataset=D class_ids='[0,1]'` permanently deletes those classes and their annotations on every image (`datasets create-export` first keeps a snapshot); to clear all labels but keep the class list, pass every class ID, then restore the names with `datasets update class_names=`.
-- `datasets redistribute-splits` reshuffles the whole dataset. `images update-bulk` moves selected IDs, and conflict policy `replace` may remove target images.
+- `datasets redistribute-splits` reshuffles the whole dataset. `images update-bulk` moves only the images you select by ID, filter, or random sample, and conflict policy `replace` may remove target images.
 - `datasets adopt-images` (in the app: Copy or Cut images, then Paste them into the other dataset) adds image references as unlabeled train images, skipping existing images; only `release=false` (copy), `release=true` (move), or `class_mapping` carries labels, metadata, and splits from a dataset you can edit.
 - Changing `task` converts no annotations. Switching to or from depth needs an empty dataset. A segment dataset trains detect, OBB, semantic, or segment models as is; do not convert its polygons or change its task for that.
 
