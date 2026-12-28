@@ -28,7 +28,7 @@
 | `close_mosaic`                  | 10              | disable mosaic, MixUp, CutMix, and Copy-Paste for the final N epochs                                        |
 | `resume`                        | False           | resume from last.pt                                                                                         |
 | `amp`                           | True            | True/`"fp16"`, `"bf16"` on supported CUDA devices, or False/`"fp32"`                                        |
-| `quantize`                      | None            | `8`/`"int8"`: QAT fine-tune of trained weights for onnx/engine INT8; torch≥1.13, `compile=False`            |
+| `quantize`                      | None            | `8`/`"int8"`: QAT fine-tune of trained weights for onnx/engine INT8; torch≥1.13                             |
 | `fraction`                      | 1.0             | train ratio/count, or `[train,val]`/`[train,val,test]`; two items keep test full, only test may be 0        |
 | `profile`                       | False           | profile ONNX/TensorRT speeds during training                                                                |
 | `freeze`                        | None            | int N, or list of layer indices/module names such as `"23.cv2"`                                             |
