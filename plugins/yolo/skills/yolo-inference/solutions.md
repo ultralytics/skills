@@ -42,20 +42,19 @@ Common constructor args (`SolutionConfig`): `model`, `region` (pixel coords in t
 | Alert on detections                   | `security`  | `SecurityAlarm`        | `authenticate(from_email, password, to_email)` then emails                                   |
 | Privacy blur                          | `blur`      | `ObjectBlurrer`        | `blur_ratio`                                                                                 |
 | Crop detections to files              | `crop`      | `ObjectCropper`        | `crop_dir`                                                                                   |
-| Read scene text (OCR)                 | `ocr`       | `OCR`                  | PP-OCRv6 and `results.texts` (Python 3.11+ or 3.8+ on CPU since 8.4.248)                     |
 | Segmentation overlay + tracking       | `isegment`  | `InstanceSegmentation` | needs `-seg` model                                                                           |
 | Point-to-object mapping               | `visioneye` | `VisionEye`            | `vision_point`                                                                               |
 | Live charts of counts                 | `analytics` | `Analytics`            | line/bar/pie/area via `analytics_type`; call takes `(im0, frame_number)`                     |
 | Distance between two tracks           | —           | `DistanceCalculation`  | interactive                                                                                  |
 | Semantic image search                 | —           | `VisualAISearch`       | natural-language search over a folder                                                        |
-| Browser demo, zero code               | `inference` | `Inference`            | Streamlit UI                                                                                 |
+| Browser demo, zero code               | `inference` | `Inference`            | local web page at `http://127.0.0.1:8501`                                                    |
 
 CLI: `yolo solutions SOLUTION arg=value...`, e.g.
 
 ```bash
 yolo solutions count source=video.mp4 region="[(20,400),(1080,400)]"
 yolo solutions heatmap source=video.mp4
-yolo solutions inference # Streamlit app (note: `yolo streamlit-predict` does NOT exist)
+yolo solutions inference # local web page until CTRL+C
 yolo solutions help
 ```
 
@@ -65,9 +64,6 @@ Output video lands in `runs/solutions/exp*/`. An invalid solution name falls bac
 
 - Region coordinates are **pixels in the frame** — grab one frame, note the resolution, then define regions. Each track ID counts once, so double counts on a line come from ID switches; place the line where objects are unoccluded, perpendicular to travel direction.
 - Solutions accept any custom-trained `best.pt` matching their task type.
-- In `ultralytics` 8.4.246+, `solutions.OCR()` uses `yolo26m-text.pt` at up to 1600 px. In 8.4.248+, reuse `ocr = solutions.OCR(show_boxes=False)` for text only and read `ocr("page.jpg").texts`. For CPU recognition, try `recognizer="openvino"`.
-- The released YOLO26-Text weights save `max_det=1500`. In 8.4.248+, `ocr(page, imgsz=3200, max_det=4096)` overrides these settings for one [dense page](https://docs.ultralytics.com/guides/ocr#why-are-words-missing-on-dense-pages). Render PDFs one page at a time.
-- `OCR` reads Chinese, Japanese, and Latin-script text by default (Vietnamese only partially). For Korean, Cyrillic, Arabic, Devanagari, Thai, Greek, Tamil, or Telugu pass a PP-OCRv5 model such as `recognizer="cyrillic_PP-OCRv5_mobile_rec"` (no language auto-detection, no Hebrew).
 - Read state from attributes (`in_count`, `classwise_count`, …), not by parsing the drawn frame; `dir(obj)` lists what a module exposes.
 - Enumerate what the installed version ships: `python -c "from ultralytics import solutions; print([s for s in dir(solutions) if s[0].isupper()])"`
 - **When NOT to use**: bespoke multi-stage pipelines (detect → classify crop → OCR), 3D/homography geometry, event logic no module models — build on `model.track()` + Results API instead (see SKILL.md).

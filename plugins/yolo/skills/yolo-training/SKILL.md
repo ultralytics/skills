@@ -55,7 +55,7 @@ Class-count changes are automatic — a 3-class data.yaml on an 80-class pretrai
 | `cache`          | False       | `True` (RAM) or `"disk"` for I/O-bound training                                                                                                                                 |
 | `workers`        | 8           | lower if RAM/shared-memory errors                                                                                                                                               |
 | `freeze`         | None        | freeze first N layers (`freeze=10` ≈ backbone) for small datasets                                                                                                               |
-| `optimizer`      | auto        | leave on auto (MuSGD above 10k iterations, else AdamW); depth fine-tuning overrides it below                                                                                    |
+| `optimizer`      | auto        | leave on auto (MuSGD above 10k iterations, else AdamW; always AdamW for QAT); depth fine-tuning overrides it below                                                              |
 | `lr0` / `lrf`    | 0.01 / 0.01 | `lr0` ignored by `optimizer=auto`; set an explicit optimizer to use it (see depth recipe)                                                                                       |
 | `fraction`       | 1.0         | subset training — `fraction=0.1` for smoke tests                                                                                                                                |
 | `resume`         | False       | continue an interrupted run (see recipes)                                                                                                                                       |
@@ -75,7 +75,8 @@ Full argument, augmentation, and loss-weight tables: `training-args.md` (this fo
 - **Small objects**: try `imgsz=1280` (more compute/VRAM; reduce batch if needed), or `tile=True` to train, validate, and predict on overlapping native-resolution windows of large images.
 - **Experiment hygiene**: self-describing run names (`name=0811_yolo26s_helmets_e100`), one variable per run; each run's full config is saved in `runs/<task>/<name>/args.yaml` — diff those to compare runs.
 - **Logging integrations**: `yolo settings tensorboard=True` (likewise `wandb`), then train normally. `mlflow`, `comet`, and `clearml` are on by default and activate once their package is installed.
-- **Knowledge distillation**: `distill_model=yolo26l.pt dis=6.0` trains the student with a larger teacher.
+- **Knowledge distillation**: `distill_model=yolo26l.pt dis=6.0` trains the student with a larger teacher, locally or in cloud training.
+- **Quantization-aware training**: when an INT8 export loses too much accuracy, fine-tune the trained checkpoint with `quantize=8 epochs=5`, then export with `format=engine quantize=8` or `format=onnx quantize=8`. The export needs no calibration data; other formats refuse the checkpoint.
 
 ## Validation
 
@@ -83,14 +84,14 @@ Full argument, augmentation, and loss-weight tables: `training-args.md` (this fo
 yolo val model=runs/detect/train/weights/best.pt data=data.yaml # split=val by default
 ```
 
-Per-task headline metrics: detect/obb `mAP50-95(B)`, segment `(M)`, pose `(P)`, semantic `mIoU`, depth `delta1`, classify `accuracy_top1`. Val base defaults are `conf=0.001` (`0.01` for OBB), `iou=0.7`, and `nms=None` (one-to-many head + NMS); `nms=False` validates YOLO26's NMS-free head, where `iou` is inactive. Use `split=test` for the test set and `save_json=True` for COCO-format eval.
+Per-task headline metrics: detect/obb `mAP50-95(B)`, segment `(M)`, pose `(P)`, semantic `mIoU`, depth `delta1`, classify `accuracy_top1` (`mAP` for multi-label). Val base defaults are `conf=0.001` (`0.01` for OBB), `iou=0.7`, and `nms=None` (one-to-many head + NMS); `nms=False` validates YOLO26's NMS-free head, where `iou` is inactive. Use `split=test` for the test set and `save_json=True` for COCO-format eval.
 
 ## Reading a finished run (`runs/<task>/<name>/`)
 
 - `weights/best.pt` — highest val fitness; **use this one**. `last.pt` — for resuming.
-- `results.csv` / `results.png` — per-epoch losses and val metrics. Interpretation: train loss ↓ while val mAP plateaus-then-drops = **overfitting** (more data/aug, smaller model — `best.pt` already kept the good checkpoint). Both flat and low = **underfitting** (bigger model, more epochs, higher imgsz, check labels). mAP<sub>50</sub> good but mAP<sub>50-95</sub> poor = sloppy localization (higher imgsz, better boxes).
+- `results.csv` / `results.svg` — per-epoch losses and val metrics. Interpretation: train loss ↓ while val mAP plateaus-then-drops = **overfitting** (more data/aug, smaller model — `best.pt` already kept the good checkpoint). Both flat and low = **underfitting** (bigger model, more epochs, higher imgsz, check labels). mAP<sub>50</sub> good but mAP<sub>50-95</sub> poor = sloppy localization (higher imgsz, better boxes).
 - `train_batch*.jpg` — augmented images with labels drawn. **Look once per project**: wrong labels are instantly visible here.
-- `confusion_matrix.png` — off-diagonal cluster between two classes = inconsistent labels or genuinely similar classes. Axes are predicted (y) × true (x): heavy background **row** = missed detections (that class needs more/better examples); heavy background **column** = false positives (add background images or raise `conf` at inference).
+- `confusion_matrix.svg` — off-diagonal cluster between two classes = inconsistent labels or genuinely similar classes. Axes are predicted (y) × true (x): heavy background **row** = missed detections (that class needs more/better examples); heavy background **column** = false positives (add background images or raise `conf` at inference).
 
 ## Troubleshooting
 

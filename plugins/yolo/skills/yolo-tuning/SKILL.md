@@ -10,7 +10,7 @@ description: >
 
 Hyperparameter tuning is expensive and usually not the bottleneck. Escalate in this order, re-validating after each step:
 
-1. **Fix the data** — check `confusion_matrix.png` and `train_batch*.jpg` for label noise; review the top false-negative/false-positive val images; add examples of failing classes and true-background images. Data quality beats every other lever.
+1. **Fix the data** — check `confusion_matrix.svg` and `train_batch*.jpg` for label noise; review the top false-negative/false-positive val images; add examples of failing classes and true-background images. Data quality beats every other lever.
 2. **Train longer** — if val mAP was still rising at the end: more `epochs`, higher `patience`.
 3. **Bigger input** — small objects or mAP<sub>50</sub> ≫ mAP<sub>50-95</sub>: raise `imgsz` (640 → 960/1280).
 4. **Bigger model** — underfitting (train and val both mediocre): n → s → m → l.
