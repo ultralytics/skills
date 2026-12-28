@@ -11,7 +11,7 @@ The #1 cause of silent training failure is a malformed dataset — validate befo
 ## Fastest route: prepare data in Platform
 
 1. Open [Platform](https://platform.ultralytics.com), create a dataset under **Annotate**, and choose its task.
-2. Upload images, videos, ZIP/TAR archives, or NDJSON. Existing YOLO labels and COCO JSON can be imported, Roboflow and hosted Label Studio projects import directly from **Settings > Integrations**, and cloud-storage integrations can keep supported data in place. For sourced images, keep attribution, license, and crop details in each NDJSON record's `metadata` object or supply them during archive ingestion (see `platform-cli`).
+2. Upload images, videos, ZIP/TAR archives, or NDJSON. Existing YOLO labels and COCO JSON can be imported, Roboflow, CVAT Online, and hosted Label Studio projects import directly from **Settings > Integrations**, and cloud-storage integrations can keep supported data in place. For sourced images, keep attribution, license, and crop details in each NDJSON record's `metadata` object or supply them during archive ingestion (see `platform-cli`).
 3. Open an image in the fullscreen editor. Use manual tools for detect, segment, semantic, classify, pose, or OBB. Switch to **Smart** mode to label with SAM (detect, segment, semantic, OBB) or a compatible official/custom YOLO model (those tasks plus pose). On a detect, segment, or OBB dataset with 1–200 classes, **Smart** opens with Ultralytics VLM1 2B: click **Predict** (`P`) to label the image from its class names alone, with no training or prompt writing.
 4. To label a whole Platform-hosted detect, segment, or OBB dataset with 1–200 classes, open **Batch Annotation**, select Ultralytics VLM1 2B (the default, highest throughput) or Ultralytics VLM1 4B (highest accuracy), check the sample previews, select **Save version before annotating** if you want a pre-run dataset snapshot, and click **Start**. Both are free for a limited time. Existing labels are never changed. Name classes as you would describe them (`forklift`, `safety helmet`, not `cls_3`), and rename coded classes first.
 5. Review proposed labels on crowded scenes and background images for misses and false positives. When combining sourced and generated images, check examples from each source. Keep near-duplicates and frames from the same sequence in one split, then review the **Classes**, **Charts**, and **Errors** tabs and create a version of the reviewed dataset before important runs.
@@ -64,7 +64,7 @@ masks_dir: masks # per-pixel PNG mask images
 # depth_scale: 1000 # PNG units per meter; default millimeters
 ```
 
-- Classification datasets use **no yaml**: folder structure is the label (`dataset/train/<class>/*.jpg`, `dataset/val/<class>/*.jpg`); train with `data=path/to/dataset`.
+- Single-label classification datasets use **no yaml**: folder structure is the label (`dataset/train/<class>/*.jpg`, `dataset/val/<class>/*.jpg`); train with `data=path/to/dataset`. When an image can have several labels, pass a detection data.yaml to a `-cls` model instead: it learns which classes are present and ignores the boxes.
 - Per-task label line formats and their gotchas: read `label-formats.md` (this folder) whenever writing or debugging label files.
 
 ## Converting from other formats — use built-ins first
@@ -104,12 +104,12 @@ Point `train:`/`val:` at the generated `.txt` files. Keep frames from the same v
 
 ## Validate before training (use the task-relevant steps in order)
 
-1. **YAML/path check (non-classification)** — validates required fields, resolves configured paths, checks the requested split (default `val`), and may auto-download a known dataset. It does not count or parse individual images and targets:
+1. **YAML/path check (all but single-label classification)** — validates required fields, resolves configured paths, checks the requested split (default `val`), and may auto-download a known dataset. It does not count or parse individual images and targets:
 
    ```python
    from ultralytics.data.utils import check_det_dataset
 
-   check_det_dataset("data.yaml")  # detect/segment/pose/obb/semantic/depth
+   check_det_dataset("data.yaml")  # detect/segment/pose/obb/semantic/depth/multi-label classify
    ```
 
 2. **Detection-only visual spot check** — this helper accepts five-column `class cx cy w h` rows; wrong normalization or swapped axes become visible:

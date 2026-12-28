@@ -1,45 +1,45 @@
-# Base training argument reference (default.yaml, v8.4.235)
+# Base training argument reference (default.yaml, v8.4.264)
 
 `yolo cfg` prints the installed base schema and defaults. Check the run’s `args.yaml` for [training settings](https://docs.ultralytics.com/usage/cfg#train-settings) supplied by a task trainer, loaded checkpoint, or explicit argument. Names are identical in CLI and Python.
 
 ## Train settings
 
-| Arg                             | Default         | Meaning                                                                                              |
-| ------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------- |
-| `model`                         | None            | .pt weights (fine-tune) or .yaml architecture (scratch)                                              |
-| `data`                          | None            | dataset yaml, or folder for classify                                                                 |
-| `epochs`                        | 100             | training epochs                                                                                      |
-| `time`                          | None            | max hours; overrides epochs                                                                          |
-| `patience`                      | 100             | early-stop epochs without val improvement                                                            |
-| `batch`                         | 16              | int; `-1` AutoBatch; float 0–1 = VRAM fraction                                                       |
-| `imgsz`                         | 640             | global default; classify uses 224 when unset; checkpoints retain their saved value                   |
-| `save` / `save_period`          | True / -1       | checkpointing; save_period=N saves every N epochs                                                    |
-| `cache`                         | False           | `True` (RAM) / `"disk"` image caching                                                                |
-| `device`                        | None            | `0`, `[0,1]`, `cpu`, `mps`, `npu:0`, `xpu:0`, `-1` auto-idle                                         |
-| `workers`                       | 8               | dataloader workers (per DDP rank)                                                                    |
-| `project` / `name` / `exist_ok` | None/None/False | output dir control                                                                                   |
-| `pretrained`                    | True            | load pretrained weights                                                                              |
-| `cls_remap`                     | True            | remap pretrained cls-head rows by matching class names                                               |
-| `optimizer`                     | auto            | SGD, MuSGD, Adam, Adamax, AdamW, NAdam, RAdam, RMSprop, auto (case-insensitive)                      |
-| `seed` / `deterministic`        | 0 / True        | reproducibility                                                                                      |
-| `single_cls`                    | False           | treat all classes as one                                                                             |
-| `rect`                          | False           | rectangular batching                                                                                 |
-| `cos_lr`                        | False           | cosine LR schedule                                                                                   |
-| `close_mosaic`                  | 10              | disable mosaic, MixUp, CutMix, and Copy-Paste for the final N epochs                                 |
-| `resume`                        | False           | resume from last.pt                                                                                  |
-| `amp`                           | True            | True/`"fp16"`, `"bf16"` on supported CUDA devices, or False/`"fp32"`                                 |
-| `quantize`                      | None            | `8`/`"int8"` = INT8 quantization-aware training (QAT) for onnx/engine export; keep `compile=False`   |
-| `fraction`                      | 1.0             | train ratio/count, or `[train,val]`/`[train,val,test]`; two items keep test full, only test may be 0 |
-| `profile`                       | False           | profile ONNX/TensorRT speeds during training                                                         |
-| `freeze`                        | None            | int N, or list of layer indices/module names such as `"23.cv2"`                                      |
-| `multi_scale`                   | 0.0             | imgsz jitter fraction during training                                                                |
-| `compile`                       | False           | torch.compile: True/`"default"`/`"reduce-overhead"`/`"max-autotune-no-cudagraphs"`                   |
-| `channels_last`                 | None            | auto: torch≥1.11 non-Windows NVIDIA CUDA train, ≥1.13 x86_64 Linux/Windows MKLDNN CPU infer; bool    |
-| `overlap_mask` / `mask_ratio`   | True / 4        | segment: merge overlapping masks; mask downsample                                                    |
-| `dropout`                       | 0.0             | classify only                                                                                        |
-| `val` / `plots`                 | True / True     | validate + plot during training                                                                      |
-| `nms`                           | None            | epoch-val head (picks `best.pt`): None/True = one-to-many + NMS; False = NMS-free head if available  |
-| `tile` / `tile_overlap`         | False / 0.2     | True = imgsz tiles; int or `[h, w]` = source-pixel size; overlap fraction 0–<1; train/val/predict    |
+| Arg                             | Default         | Meaning                                                                                                     |
+| ------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
+| `model`                         | None            | .pt weights (fine-tune) or .yaml architecture (scratch)                                                     |
+| `data`                          | None            | dataset yaml, or folder for classify (a detection yaml trains a multi-label classifier)                     |
+| `epochs`                        | 100             | training epochs                                                                                             |
+| `time`                          | None            | max hours; overrides epochs                                                                                 |
+| `patience`                      | 100             | early-stop epochs without val improvement                                                                   |
+| `batch`                         | 16              | int; `-1` AutoBatch; float 0–1 = VRAM fraction                                                              |
+| `imgsz`                         | 640             | global default; classify uses 224 when unset; checkpoints retain their saved value                          |
+| `save` / `save_period`          | True / -1       | checkpointing; save_period=N saves every N epochs                                                           |
+| `cache`                         | False           | `True` (RAM) / `"disk"` image caching                                                                       |
+| `device`                        | None            | `0`, `[0,1]`, `cpu`, `mps`, `npu:0`, `xpu:0`, `-1` auto-idle                                                |
+| `workers`                       | 8               | dataloader workers (per DDP rank)                                                                           |
+| `project` / `name` / `exist_ok` | None/None/False | output dir control                                                                                          |
+| `pretrained`                    | True            | load pretrained weights                                                                                     |
+| `cls_remap`                     | True            | remap pretrained cls-head rows by matching class names                                                      |
+| `optimizer`                     | auto            | SGD, MuSGD, Adam, Adamax, AdamW, NAdam, RAdam, RMSprop, auto (case-insensitive)                             |
+| `seed` / `deterministic`        | 0 / True        | reproducibility                                                                                             |
+| `single_cls`                    | False           | treat all classes as one                                                                                    |
+| `rect`                          | False           | rectangular batching                                                                                        |
+| `cos_lr`                        | False           | cosine LR schedule                                                                                          |
+| `close_mosaic`                  | 10              | disable mosaic, MixUp, CutMix, and Copy-Paste for the final N epochs                                        |
+| `resume`                        | False           | resume from last.pt                                                                                         |
+| `amp`                           | True            | True/`"fp16"`, `"bf16"` on supported CUDA devices, or False/`"fp32"`                                        |
+| `quantize`                      | None            | `8`/`"int8"`: QAT fine-tune of trained weights for onnx/engine INT8; torch≥1.13                             |
+| `fraction`                      | 1.0             | train ratio/count, or `[train,val]`/`[train,val,test]`; two items keep test full, only test may be 0        |
+| `profile`                       | False           | profile ONNX/TensorRT speeds during training                                                                |
+| `freeze`                        | None            | int N, or list of layer indices/module names such as `"23.cv2"`                                             |
+| `multi_scale`                   | 0.0             | imgsz jitter fraction during training                                                                       |
+| `compile`                       | False           | torch.compile: True/`"default"`/`"reduce-overhead"`/`"max-autotune-no-cudagraphs"`                          |
+| `channels_last`                 | None            | auto: torch≥1.11 non-Windows NVIDIA train/FP16 infer; ≥1.13 MKLDNN CPU infer (Linux/Windows x86, Linux ARM) |
+| `overlap_mask` / `mask_ratio`   | True / 4        | segment: merge overlapping masks; mask downsample                                                           |
+| `dropout`                       | 0.0             | classify only                                                                                               |
+| `val` / `plots`                 | True / True     | validate + plot during training                                                                             |
+| `nms`                           | None            | epoch-val head (picks `best.pt`): None/True = one-to-many + NMS; False = NMS-free head if available         |
+| `tile` / `tile_overlap`         | False / 0.2     | True = imgsz tiles; int or `[h, w]` = source-pixel size; overlap fraction 0–<1; train/val/predict           |
 
 ## Hyperparameters (LR, loss weights)
 

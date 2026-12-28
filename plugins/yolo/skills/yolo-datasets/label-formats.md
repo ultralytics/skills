@@ -10,7 +10,7 @@ All coordinates **normalized to [0,1]** relative to image width/height, space-se
 | OBB      | `class x1 y1 x2 y2 x3 y3 x4 y4` (4 corners in order around the box)              | 9           |
 | Semantic | PNG index masks in `masks_dir` (or `masks/` at root); else polygon .txt fallback | —           |
 | Depth    | no .txt — paired `depth/<split>/<stem>.png` uint16, or float `.npy` meters       | —           |
-| Classify | no label files — folder structure is the label                                   | —           |
+| Classify | no label files — folder structure is the label; multi-label uses Detect files    | —           |
 
 ## Details that trip people up
 

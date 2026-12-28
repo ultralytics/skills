@@ -1,7 +1,7 @@
 ---
 name: yolo-inference
 description: >
-  Use when testing, running, or deploying Ultralytics YOLO inference in Platform or code on images, video, webcams, or streams — Platform Predict and dedicated endpoints, model.predict()/yolo predict, Results API boxes/masks/keypoints, persistent tracking, annotated video, and Solutions such as counting, heatmaps, speed, queues, and parking. For optimized runtime exports, see yolo-export.
+  Use when testing, running, or deploying Ultralytics YOLO inference in Platform or code on images, video, webcams, or streams — Platform Predict and dedicated endpoints, model.predict()/yolo predict, Results API boxes/masks/keypoints, reading text (OCR), persistent tracking, annotated video, and Solutions such as counting, heatmaps, speed, queues, and parking. For optimized runtime exports, see yolo-export.
 ---
 
 # Inference, Results API & tracking
@@ -51,7 +51,7 @@ for r in model("video.mp4", stream=True):
 
 ## Sources
 
-Accepted directly: image/video path, directory, glob, URL, webcam index (`0`), RTSP/RTMP/HTTP streams, YouTube URL (needs `pytubefix`), PIL image, numpy array (assumed BGR), torch tensor, or a list of these. `vid_stride=N` processes every Nth frame.
+Accepted directly: image, video, or PDF path (one result per page), directory, glob, URL, webcam index (`0`), RTSP(S)/RTMP(S)/TCP/UDP/RTP/HTTP streams, YouTube URL, PIL image, numpy array (assumed BGR), torch tensor, or a list of images. A directory skips its PDFs, so pass a glob such as `"scans/*.pdf"`. `vid_stride=N` processes every Nth frame.
 
 ## Arguments that matter
 
@@ -63,13 +63,11 @@ Accepted directly: image/video path, directory, glob, URL, webcam index (`0`), R
 | `imgsz`        | model   | inherited from the checkpoint; set explicitly for a different shape (static exports always run at their export size)         |
 | `classes`      | None    | keep only these ids, e.g. `classes=[0]`                                                                                      |
 | `max_det`      | 1000    | 8.4.246+ honors higher PyTorch checkpoint limits. Before 8.4.228, and in `val` and `train`, the default is 300               |
-| `quantize`     | None    | `16` selects FP16 compute for PyTorch/TorchScript off CPU; artifact/runtime precision otherwise applies; see caveat below    |
+| `quantize`     | None    | `16` selects FP16 compute for PyTorch/TorchScript off CPU; artifact/runtime precision otherwise applies; replaces `half`     |
 | `batch`        | 1       | >1 speeds up folders/videos with `stream=True`                                                                               |
 | `retina_masks` | True    | `masks.data` at the original image size; `False`, the default before 8.4.228, returns the inference size                     |
 | `augment`      | False   | detect-only test-time augmentation (+accuracy, ~3× slower); `nms=False` and exports warn and run normal inference            |
 | `verbose`      | True    | False in loops to silence per-frame logs                                                                                     |
-
-`quantize=16` also rounds OpenVINO inputs to FP16. It replaces the deprecated `half` argument.
 
 Saving/drawing: `save`, `save_txt`, `save_conf`, `save_crop`, `show`, `line_width` → `runs/<task>/predict*/`.
 
@@ -95,13 +93,26 @@ Read only the fields for the model's task. Each `Results` object also carries `n
 | Instance segmentation | `r.boxes`, `r.masks.xy`                                 | Pixel polygons aligned with boxes. Check `r.masks is not None` first.                   |
 | Semantic segmentation | `r.semantic_mask.data[y, x]`                            | Class ID at a pixel.                                                                    |
 | Depth                 | `r.depth.data[y, x]`                                    | Estimated distance in meters at a pixel.                                                |
-| Classification        | `r.probs.top1`, `r.probs.top1conf`                      | Use `r.names[r.probs.top1]` for the image label.                                        |
+| Classification        | `r.probs.top1`, `r.probs.top1conf`                      | Image label: `r.names[r.probs.top1]`. Multi-label: classes where `r.probs.data > 0.5`.  |
 | Pose                  | `r.keypoints.xy`, `r.keypoints.conf`                    | Pixel coordinates of shape `(N, K, 2)` and optional confidence of shape `(N, K)`.       |
 | Oriented detection    | `r.obb.xyxyxyxy`, `r.obb.xywhr`                         | Four corners or center, size, and rotation in radians.                                  |
+| OCR                   | `r.texts`, `r.obb`                                      | One dict per read, in reading order, with `text`, `confidence`, `line`, and `polygon`.  |
 
 Use `.plot()`, `.show()`, `.save()`, `.save_txt()`, `.save_crop()`, and `.summary()`. The only exporters are `to_df()`, `to_csv()`, and `to_json()`.
 
 `model.embed("https://ultralytics.com/images/bus.jpg")` returns feature vectors (similarity search, clustering).
+
+## Reading text (OCR)
+
+```python
+from ultralytics import YOLO
+
+ocr = YOLO("yolo26m-ocr.pt")
+for word in ocr("https://ultralytics.com/images/bus.jpg")[0].texts:
+    print(word["line"], word["text"], word["confidence"])
+```
+
+One model reads Latin, Chinese, Japanese, Korean, Cyrillic, Arabic, Devanagari, and Thai text at any rotation, with no language setting. It predicts and exports (`openvino`, `engine`) but does not train or validate. Its defaults are `conf=0.18 iou=0.45 max_det=2048 imgsz=1920`; use `imgsz=2048 max_det=4096` for [dense pages](https://docs.ultralytics.com/guides/ocr#why-are-words-missing-on-dense-pages). It replaces `solutions.OCR`, removed in 8.4.253.
 
 ## Tracking (persistent IDs across frames)
 
