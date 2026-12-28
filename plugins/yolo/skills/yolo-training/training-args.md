@@ -34,7 +34,7 @@
 | `freeze`                        | None            | int N, or list of layer indices/module names such as `"23.cv2"`                                             |
 | `multi_scale`                   | 0.0             | imgsz jitter fraction during training                                                                       |
 | `compile`                       | False           | torch.compile: True/`"default"`/`"reduce-overhead"`/`"max-autotune-no-cudagraphs"`                          |
-| `channels_last`                 | None            | auto: torch≥1.11 non-Windows NVIDIA train/FP16 infer; ≥1.13 MKLDNN CPU infer (Linux/Windows x86_64/aarch64) |
+| `channels_last`                 | None            | auto: torch≥1.11 non-Windows NVIDIA train/FP16 infer; ≥1.13 MKLDNN CPU infer (Linux/Windows x86, Linux ARM) |
 | `overlap_mask` / `mask_ratio`   | True / 4        | segment: merge overlapping masks; mask downsample                                                           |
 | `dropout`                       | 0.0             | classify only                                                                                               |
 | `val` / `plots`                 | True / True     | validate + plot during training                                                                             |
