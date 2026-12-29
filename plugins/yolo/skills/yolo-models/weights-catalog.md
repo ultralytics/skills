@@ -49,7 +49,7 @@ SAM 3 and SAM 3.1 do not auto-download. Request access at `https://huggingface.c
 
 ## Other detectors
 
-| Model    | Names                                                           |
-| -------- | --------------------------------------------------------------- |
-| RT-DETR  | `rtdetr-l.pt`, `rtdetr-x.pt`                                    |
-| YOLO-NAS | `yolo_nas_s.pt`, `yolo_nas_m.pt`, `yolo_nas_l.pt` (no training) |
+| Model    | Names                                                                                                |
+| -------- | ---------------------------------------------------------------------------------------------------- |
+| RT-DETR  | `rtdetr-l.pt`, `rtdetr-x.pt`                                                                         |
+| YOLO-NAS | support [ended with `ultralytics` 8.4.265](https://docs.ultralytics.com/models/yolo-nas); use YOLO26 |
