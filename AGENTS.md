@@ -36,8 +36,8 @@ Work on a feature branch in a new git worktree (`git fetch origin main && git wo
 
 ```bash
 python3 -c "import yaml; exec(yaml.safe_load(open('.github/workflows/ci.yml'))['jobs']['Lint']['steps'][2]['run'])" # CI's skill and manifest checks
-claude plugin validate --profile directory --strict plugins/yolo                                                     # part of Anthropic's directory checks
-claude --plugin-dir plugins/yolo                                                                                     # try this checkout instead of the installed plugin
+claude plugin validate --profile directory --strict plugins/yolo                                                    # part of Anthropic's directory checks
+claude --plugin-dir plugins/yolo                                                                                    # try this checkout instead of the installed plugin
 ```
 
 None of these checks whether a fact is true. Check package facts with `yolo checks`, `yolo cfg` and the `ultralytics` source at the pinned version, and Platform facts in the live docs, `/openapi.json` and `ul cloud <resource> <operation> --help`.
